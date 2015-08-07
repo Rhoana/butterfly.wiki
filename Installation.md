@@ -2,7 +2,7 @@ Setup is simple:
 
 1. Checkout butterfly repository
 1. Install python library dependencies
-1. Run b.py
+1. Run `b.py`
   
 ### Dependencies
 
@@ -18,4 +18,4 @@ Simply run
 ```python
 ./b.py [port]
 ``` 
-If port is not supplied, the default port in _butterfly/settings.py will be used.
+If port is not supplied, the default port in `_butterfly/settings.py` will be used.
