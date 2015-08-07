@@ -41,3 +41,5 @@ Structure:
 > servername:port/data/**DATAPATH**/ocp/**FORMAT**/resolution/xlow,xhigh/ylow,yhigh/zlow,zhigh/
 
 Note that the entire folder to the data is considered /data/**DATAPATH**/ocp/, with the standard arguments following after. As in the case of the default query, **DATAPATH** should not be quoted (slashes in the url are okay, as well as datapaths from windows file systems).
+
+Currently resolution = mipmap level, which means `0` is full resolution. This can be changed if necessary.
