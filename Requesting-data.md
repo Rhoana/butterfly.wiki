@@ -19,4 +19,22 @@ Queries are separated by '&', and are assigned their value by '='. The order doe
 - _&output=FORMAT_
   - Currently supported formats:
   - zip - binary zipped data
-  - (png, jpg, jpeg, tiff, tif, bmp) - Single slice return. More formats can be configured in settings.py 
+  - (png, jpg, jpeg, tiff, tif, bmp) - Single slice return as image. More formats can be configured in settings.py 
+- _&mip=LEVEL_
+  - Zoom by mipmap level. 0 is full resolution, 1 is half resolution, etc. 
+
+The following flags will take "yes", "y", or "true" as _FLAG_ to turn them on, but are off by default. 
+- _&fit=FLAG_
+  - The volume will be fitted to the existing data in case of requests that are out of bounds. If this is not specified or any other value, empty areas are filled with 0 and the entire requested volume is returned.
+- _&segmentation=FLAG_
+  - If available, the segmentation will be returned instead.
+- _&segcolor=FLAG_
+  - For segmentations, segment IDs will be converted to RGB colors based on the colormap in the data set. 
+
+### Open Connectome Project format (RESTful Arguments)
+
+Butterfly also supports the Open Connectome Project volume cutout service format. The format is essentially identical:
+
+Structure: servername:port/data/**DATAPATH**/ocp/**FORMAT**/resolution/xlow,xhigh/ylow,yhigh/zlow,zhigh/
+
+Note that the entire folder to the data is considered /data/**DATAPATH**/ocp/, with the standard arguments following after. As in the case of the default query, **DATAPATH** should not be quoted (slashes in the url are okay, as well as datapaths from windows file systems).
