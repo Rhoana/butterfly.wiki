@@ -4,7 +4,9 @@ Butterfly can support multiple query schemes, which can be accessed directly via
 
 The default query scheme is a standard url query string with the following required queries:
 
-Structure: "servername:port/data/?datapath=**DATAPATH**&start=**x,y,z**&size=**dx,dy,dz**"  
+Structure: 
+> servername:port/data/?datapath=**DATAPATH**&start=**x,y,z**&size=**dx,dy,dz**
+
 
 - **DATAPATH** 
   - The complete path to the data on the physical server. You can add physical storage with data without restarting the server, and clients can simply provide the path upon request.
@@ -35,6 +37,7 @@ The following flags will take "yes", "y", or "true" as _FLAG_ to turn them on, b
 
 Butterfly also supports the Open Connectome Project volume cutout service format. The format is essentially identical:
 
-Structure: servername:port/data/**DATAPATH**/ocp/**FORMAT**/resolution/xlow,xhigh/ylow,yhigh/zlow,zhigh/
+Structure: 
+> servername:port/data/**DATAPATH**/ocp/**FORMAT**/resolution/xlow,xhigh/ylow,yhigh/zlow,zhigh/
 
 Note that the entire folder to the data is considered /data/**DATAPATH**/ocp/, with the standard arguments following after. As in the case of the default query, **DATAPATH** should not be quoted (slashes in the url are okay, as well as datapaths from windows file systems).
