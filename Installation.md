@@ -14,4 +14,8 @@ Butterfly requires the following:
 
 ### Running
 
-Simply run './b.py [port]'. If port is not supplied, the default port in _butterfly/settings.py will be used.
+Simply run 
+```python
+./b.py [port]
+``` 
+If port is not supplied, the default port in _butterfly/settings.py will be used.
