@@ -15,4 +15,9 @@ In `_butterfly`:
 
 Subclasses of `DataSource`:
 - `mojo.py` - The `Mojo` data source type that is currently the best supported file structure, featuring complete automatic indexing of files, folders, segmentations, and color map.
-- `regularimagestack.py`- The `RegularImageStack` class is a flexible option for custom named folders and files, where manual input of these parameters are done by a short `.args` file in the folder of the **DATAPATH**. 
+- `regularimagestack.py`- The `RegularImageStack` class is a flexible option for custom named folders and files, where manual input of these parameters are done by a short `.args` file in the folder of the **DATAPATH**.
+
+### Planned
+
+- Add hdf5 volume output. Refer to [[Adding an Output Format|Adding an Output Format]] 
+- Add multibeam file system support.
