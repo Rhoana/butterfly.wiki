@@ -1,5 +1,6 @@
 [[<b>Home</b>|Home]]  
 [[<b>Installation</b>|Installation]]  
 [[<b>Requesting Data</b>|Requesting Data]]  
+[[<b>Configuring Data Sources</b>|Configuring Data Sources]]
 [[<b>Settings</b>|Settings]]  
 [[<b>Development</b>|Development Overview]]
