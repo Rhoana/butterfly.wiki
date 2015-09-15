@@ -40,6 +40,64 @@ Butterfly also supports the Open Connectome Project volume cutout service format
 Structure: 
 > servername:port/data/**DATAPATH**/ocp/**FORMAT**/resolution/xlow,xhigh/ylow,yhigh/zlow,zhigh/
 
-Note that the entire folder to the data is considered /data/**DATAPATH**/ocp/, with the standard arguments following after. As in the case of the default query, **DATAPATH** should not be quoted (slashes in the url are okay, as well as datapaths from windows file systems).
+Note that the entire "folder to the data" is considered /data/**DATAPATH**/ocp/, with the standard arguments following after. As in the case of the default query, **DATAPATH** should not be quoted (slashes in the url are okay, as well as datapaths from windows file systems).
 
 Currently resolution = mipmap level, which means `0` is full resolution. This can be changed if necessary.
+
+### Use with VAST
+
+Integration with VAST is possible in two ways. Since butterfly supports the OCP format, we can use this directly in a VAST online server configuration file. 
+
+For example, let's say butterfly is at `testserver.me/butterfly`, and our datapath is `/home/user/EM/mojo`. This would usually mean that the OCP request is `testserver.me/butterfly/data/home/user/EM/mojo/ocp/[ARGUMENTS]`. We make a configuration file like so:
+```
+{
+  "Comment": "Source: http://testserver.me/butterfly/data/home/user/EM/mojo/ocp",
+  "ServerType": "openconnectome",
+  "ServerName": "testserver.me",
+  "ServerFolder": "/butterfly/data/home/user/EM/mojo/ocp",
+  "SourceDataSizeX": 21504, 
+  "SourceDataSizeY": 26624,
+  "SourceDataSizeZ": 1850,
+  "TargetDataSizeX": 10747,
+  "TargetDataSizeY": 12895,
+  "TargetDataSizeZ": 1850,
+  "OffsetX": 0,
+  "OffsetY": 0,
+  "OffsetZ": 0,
+  "OffsetMip": 1,
+  "TargetVoxelSizeXnm": 6,
+  "TargetVoxelSizeYnm": 6,
+  "TargetVoxelSizeZnm": 30,
+  "TargetLayerName": "testdata"
+}
+```
+In other words, simply take the entire "folder to the data" name (as defined in the OCP section of this page) as the `ServerFolder`.
+
+As of VAST version 1.01c, butterfly is also natively supported as a folder type, offering more clarity in the configuration file and explicit port designation. The above example using the butterfly `ServerType` is:
+
+```
+{
+  "Comment": "Source: http://testserver.me/butterfly/data/?datapath=/home/user/EM/mojo/",
+  "ServerType": "butterfly",
+  "ServerName": "testserver.me",
+  "ServerPort": 80,
+  "ServerFolder": "/butterfly/data/",
+  "DataPath": "/home/user/EM/mojo/"
+  "SourceDataSizeX": 21504, 
+  "SourceDataSizeY": 26624,
+  "SourceDataSizeZ": 1850,
+  "TargetDataSizeX": 10747,
+  "TargetDataSizeY": 12895,
+  "TargetDataSizeZ": 1850,
+  "OffsetX": 0,
+  "OffsetY": 0,
+  "OffsetZ": 0,
+  "OffsetMip": 1,
+  "TargetVoxelSizeXnm": 6,
+  "TargetVoxelSizeYnm": 6,
+  "TargetVoxelSizeZnm": 30,
+  "TargetLayerName": "testdata"
+}
+```
+Note the addition of the `ServerPort` and `DataPath` parameters.
+
