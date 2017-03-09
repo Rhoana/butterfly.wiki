@@ -1,11 +1,21 @@
-#Introduction
-Butterfly is an image data server designed to be a flexible solution for volume cutout needs.  
-  
-**Features:**
-- Supports multiple image tile based file systems and output formats
-- Automatic indexing of file systems like MOJO, flexible configuration of custom image stacks
-- No preprocessing necessary (although large image tiles should be sliced into smaller tiles for efficiency)
-- Existing image data at different zoom levels can be utilized to avoid the cost of resizing on the fly
-- Segmentation support and server side conversion of ids into RGB images given a colormap
-- Caching of images for multiple zoom levels
-- Flexible and expandable architecture
+## For Clients of the Server
+
+- The [API for images and info is outlined here][0]
+- Check this page again after 2017-03-15 for examples
+
+## For Developers of the Server
+
+- You'll first want to see [Keywords page](Keywords)
+    - The Keyword Structures show which `NAMES` and `VALUES` all modules get and set.
+- For a layout of the `AccessLayer` subclasses, check back by the end of March.
+    - `API` This fully-featured handler can prepare `InfoQuery` and `DataQuery`. 
+    - `OCP` This more standard handler will prepare `DataQuery` like the API.
+- To get started check out the guides to each of the three `QueryLayer` subclasses
+    - `InfoQuery` (This takes dictionary requests. It's ready for a `DataQuery`)
+    - `DataQuery` ([This takes volume requests](DataQuery). It's ready for many `TileQuery`)
+    - `TileQuery` (This takes small requests. It's ready for the `ImageLayer`)
+- For a layout of the `ImageLayer` subclasses, check back by the end of March.
+- For a layout of the `DataBaseLayer` subclasses, check back by 2017-03-15.
+- For a layout of the `CoreLayer`, check back by the end of March.
+
+[0]: https://github.com/microns-ariadne/ariadne-nda/blob/master/specs/finished.md#readme
