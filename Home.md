@@ -15,7 +15,7 @@
     - `DataQuery` ([This takes volume requests](DataQuery). It's ready for many `TileQuery`)
     - `TileQuery` (This takes small requests. It's ready for the `ImageLayer`)
 - For a layout of the `ImageLayer` subclasses, check back by the end of March.
-- For a layout of the `DataBaseLayer` subclasses, check back by 2017-03-15.
+- For a layout of the `DatabaseLayer` subclasses, check back by 2017-03-15.
 - For a layout of the `CoreLayer`, check back by the end of March.
 
 [0]: https://github.com/microns-ariadne/ariadne-nda/blob/master/specs/finished.md#readme
