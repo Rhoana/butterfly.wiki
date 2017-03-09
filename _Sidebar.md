@@ -2,9 +2,9 @@
 
 
 ## Version 1
-- [Home](v1: Home)
-- [Installation](v1: Installation)
-- [Requesting Data](v1: Requesting Data)
-- [Configuring Data Sources](v1: Configuring Data Sources)
-- [Settings](v1: Settings)
-- [Development](v1:Development)
+- [Home](Home v1)
+- [Installation](Installation v1)
+- [Requesting Data](Requesting Data v1)
+- [Configuring Data Sources](Configuring Data Sources v1)
+- [Settings](Settings v1)
+- [Development](Development v1)
