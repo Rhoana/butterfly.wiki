@@ -1,4 +1,3 @@
-
 - Version 1
     - [Home (back)](Home)  
     - [Overview](Development Overview)
