@@ -1,4 +1,4 @@
-Three keyword structures `from Settings.py import *` help butterfly layers share the same keywords when modifying `INPUT` requests, loading tiles at `RUNTIME` and serving text `OUTPUT`. 
+Three keyword structures `from UtilityLayer import *` help butterfly layers share the same keywords when modifying `INPUT` requests, loading tiles at `RUNTIME` and serving text `OUTPUT`. 
 
 ### Writing Request Parsers and Queries
 
