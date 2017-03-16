@@ -2,24 +2,31 @@ Three keyword structures `from UtilityLayer import *` help butterfly layers shar
 
 ### Writing Request Parsers and Queries
 
-The `RequestParser.py` and `Query.py` subclasses have each have their own set of these `INPUT`,`RUNTIME`, and `OUTPUT` structures. You'll get and set them in a `DataQuery` like this: 
+The `RequestParser.py` and `Query.py` subclasses have each have their own set of these `INPUT`,`RUNTIME`, and `OUTPUT` structures. You'll get and set them from a `DataQuery` like this: 
 ```python
-from QueryLayer import *
+from QueryLayer import Utility
 query = DataQuery(**terms)
-dtype = query.OUTPUT.INFO.TYPE
-img = query.INPUT.IMAGE
+img_format = query.INPUT.IMAGE.FORMAT                          
+img_view = query.INPUT.IMAGE.VIEW                              
+img_type = query.OUTPUT.INFO.TYPE   
 
 # For printing in a single line such as any of the four examples in block quote below
 def show(c):
-    print c, img.VIEW.NAME,'the', dtype.VALUE, img.FORMAT.VALUE, 'with', img.VIEW.VALUE
-
-# A FORMAT.VALUE that needs color uses COLOR.NAME to view TYPE.VALUE of large IDs
-if img.FORMAT.VALUE in img.FORMAT.COLOR_LIST and dtype.VALUE in dtype.ID_LIST:
-    img.VIEW.VALUE = img.VIEW.COLOR.NAME
-    show('Changed:')
+    print c, img_view.NAME,'the', img_type.VALUE, img_format.VALUE, 'with', img_view.VALUE                           
+                                                               
+# Only if grayscale view is set                                
+if img_view.VALUE == img_view.GRAY.NAME:                       
+    # set the view based on the format                         
+    is_big_int = img_type.VALUE in img_type.ID_LIST            
+    no_big_int_gray = img_format.VALUE in img_format.COLOR_LIST
+    # If big integers must not be grayscale, try colormap      
+    if is_big_int and no_big_int_gray:                         
+        img_view.VALUE = img_view.COLOR.NAME         
+        show('Changed:')                  
+    else:
+        show('')
 else:
-    show('')
-
+    show('')      
 '''
 view the uint8 png with grayscale
 view the uint32 tif with grayscale
