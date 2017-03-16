@@ -35,8 +35,8 @@ view the uint32 tif with grayscale
 Changed: view the uint16 jpg with colormap
 Changed: view the uint32 png with colormap
 '''
-
 ```
+
 - For the needed `terms` for `DataQuery`, please see [the DataQuery page](DataQuery)
 - You can always get static `NAME` and `LIST` keywords from `DataQuery`
     - You should only set or get `VALUE` keywords from `query = DataQuery(**terms)`
