@@ -3,6 +3,7 @@ Three keyword structures `from UtilityLayer import *` help butterfly layers shar
 ### Writing Request Parsers and Queries
 
 The `RequestParser.py` and `Query.py` subclasses have each have their own set of these `INPUT`,`RUNTIME`, and `OUTPUT` structures. You'll get and set them from a `DataQuery` like this: 
+
 ```python
 from QueryLayer import Utility
 query = DataQuery(**terms)
@@ -26,13 +27,15 @@ if img_view.VALUE == img_view.GRAY.NAME:
     else:
         show('')
 else:
-    show('')      
+    show('')
+      
 '''
 view the uint8 png with grayscale
 view the uint32 tif with grayscale
 Changed: view the uint16 jpg with colormap
 Changed: view the uint32 png with colormap
 '''
+
 ```
 - For the needed `terms` for `DataQuery`, please see [the DataQuery page](DataQuery)
 - You can always get static `NAME` and `LIST` keywords from `DataQuery`
