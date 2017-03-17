@@ -1,3 +1,5 @@
+All below `code blocks` should be run from the root directory of the butterfly repository.
+
 ## Run unit tests
 
 This runs all tests in the tests directory.
