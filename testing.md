@@ -9,7 +9,7 @@ nosetests tests
 
 ## Test docs locally
 
-This installs everything needed to build the docs
+This installs everything needed to build the docs.
 ```
 pip install -r docs/requirements.txt
 ```
