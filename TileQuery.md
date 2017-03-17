@@ -21,4 +21,4 @@ Where:
     in_bounds(__query__.blocksize, np.array(__end__))
 '''
 ```
-- For a list of all __query__ properties see the [DataQuery page](https://github.com/Rhoana/butterfly2/wiki/DataQuery)
+- For a list of all __query__ properties see the [DataQuery page](DataQuery)
