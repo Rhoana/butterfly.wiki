@@ -1,13 +1,16 @@
-## Testing code and docs
-
-- Run unit tests
+## Run unit tests
 
 This runs all tests in the tests directory.
 ```
 nosetests tests
 ```
 
-- Generate docs locally
+## Test docs locally
+
+This installs everything needed to build the docs
+```
+pip install -r docs/requirements.txt
+```
 
 This generates a local copy of the docs and serves them on port 1337.
 ```
