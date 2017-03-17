@@ -1,17 +1,17 @@
 ## Version 2
-- [Home][0]
-    - [API][1.0]
+- [Home](Home)
+    - [API][API]
     - OCP
 - Developers
-    - [Keywords][2.0]
-    - [Testing][2.1]
+    - [Keywords](Keywords)
+    - [Testing](Testing)
     - AccessLayer
         - API
         - OCP
     - QueryLayer
-        - [InfoQuery][2.3.0]
-        - [DataQuery][2.3.1]
-        - [TileQuery][2.3.2]
+        - [InfoQuery](InfoQuery)
+        - [DataQuery](DataQuery)
+        - [TileQuery](TileQuery)
     - ImageLayer
         - HDF5
     - DatabaseLayer
@@ -21,13 +21,7 @@
         - CacheSource
         - CacheTile
 
-[0]: Home
-[1.0]: https://github.com/microns-ariadne/ariadne-nda/blob/master/specs/finished.md#readme
-[2.0]: Keywords
-[2.1]: Testing
-[2.3.0]: InfoQuery
-[2.3.1]: DataQuery
-[2.3.2]: TileQuery
+[API]: https://github.com/microns-ariadne/ariadne-nda/blob/master/specs/finished.md#readme
 
 ## Version 1
 - [Home](Home v1)
