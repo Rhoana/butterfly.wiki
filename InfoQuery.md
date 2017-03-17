@@ -13,4 +13,4 @@ Where:
     __info__ in InfoQuery.INPUT.METHODS.INFO_LIST
 '''
 ```
-- For a list of all in INPUT.METHODS, see the [Keywords page](https://github.com/Rhoana/butterfly2/wiki/Keywords)
+- For a list of all in INPUT.METHODS, see the [Keywords page](Keywords)
