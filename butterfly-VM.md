@@ -75,11 +75,16 @@ $ pip install -U pip
 $ pip install -r requirements.txt
 $ pip install -e .
 
-# Install from command line
+# Set up ssh from the command line
 - Download [virtualbox](https://www.virtualbox.org/wiki/Downloads)
 
+Create a new host-only network in the IPv4 range `192.168.63`.
 ```
 vboxnet=$(VBoxManage hostonlyif create | egrep -o 'vboxnet.')
-VBoxManage hostonlyif ipconfig $vboxnet --ip 192.168.63.1
-VBoxManage dhcpserver add --netname $vboxnet --ip 192.168.63.99 --netmask 255.255.255.0 --lowerip 192.168.63.101 --upperip 192.168.63.254
+vboxip=$(VBoxManage list hostonlyifs | egrep -o '192\.168\.[^.]*' | tail -1)
+```
+
+Continue with:
+```
+VBoxManage dhcpserver add --enable --ifname $vboxnet --ip $vboxip.99 --netmask 255.255.255.0 --lowerip $vboxip.101 --upperip $vboxip.254
 ```
