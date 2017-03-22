@@ -15,9 +15,7 @@
 
 - Add a few lines to `/etc/network/interface`
 ```
-# The host-only network interface
-auto enp0s8
-iface enp0s8 inet dhcp
+printf '\n\n%s\n%s' 'auto enp0s8' 'iface enp0s8 inet dhcp' >> lol   
 ```
 
 
