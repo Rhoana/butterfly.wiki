@@ -19,3 +19,45 @@
 auto enp0s8
 iface enp0s8 inet dhcp
 ```
+
+
+
+# guest additions
+
+download .iso + mount on host as cd
+
+$ sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r)
+$ mount /dev/cdrom /media/cdrom
+$ sudo sh ./VBoxLinuxAdditions.run
+$ # verify installation
+$ lsmod | grep vboxguest
+
+# mount shared folder
+
+$ cd
+$ mkdir bfly_data
+$ sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
+
+
+# setup butterfly
+
+$ sudo apt-get install virtualenv
+$ sudo apt-get install python-pip
+
+$ cd
+$ mkdir repo
+$ cd repo
+$ git clone https://github.com/Rhoana/butterfly.git
+
+$ cd
+$ mkdir env
+$ cd env
+$ virtualenv butterfly
+$ source ~/env/butterfly/bin/activate
+
+$ cd
+$ cd repo/butterfly
+$ git checkout update_v2
+$ pip install -U pip
+$ pip install -r requirements.txt
+$ pip install -e .
