@@ -13,9 +13,10 @@
 - When the butterfly vm is powered off
     - Add a second "Host-only adapter" for ssh
 
-- Add a few lines to `/etc/network/interface`
+- Add and start the second network interface
 ```
-sudo printf '\n\n%s\n%s' 'auto enp0s8' 'iface enp0s8 inet dhcp' >> /etc/network/interface   
+sudo printf '\n\n%s\n%s' 'auto enp0s8' 'iface enp0s8 inet dhcp' >> /etc/network/interface
+sudo ifup enp0s8
 ```
 
 
