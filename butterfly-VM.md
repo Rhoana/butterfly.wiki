@@ -10,14 +10,26 @@
 - Turn on the new vm and follow Ubuntu installation instructions
 
 # Set up ssh
+
+- VirtualBox/Preferences/Host-only Networks
+    - Adapter
+        - Ipv4 address `192.168.59.3`
+        - Ipv4 network mask `255.255.255.0`
+    - DHCP Server
+        - server address `192.168.59.99`
+        - server mask `255.255.255.0`
+        - lower address bound `192.168.59.103`
+        - upper address bound `192.168.59.254`
+
 - When the butterfly vm is powered off
     - Add a second "Host-only adapter" for ssh
 
-- Add and start the second network interface
-```
-sudo printf '\n\n%s\n%s' 'auto enp0s8' 'iface enp0s8 inet dhcp' >> /etc/network/interface
-sudo ifup enp0s8
-```
+- When the butterfly vm is powered on
+    - Add and start the second network interface
+    ```
+    sudo printf '\n\n%s\n%s' 'auto enp0s8' 'iface enp0s8 inet dhcp' >> /etc/network/interface
+    sudo ifup enp0s8
+    ```
 
 
 
