@@ -74,3 +74,12 @@ $ git checkout update_v2
 $ pip install -U pip
 $ pip install -r requirements.txt
 $ pip install -e .
+
+# Install from command line
+- Download [virtualbox](https://www.virtualbox.org/wiki/Downloads)
+
+```
+vboxnet=$(VBoxManage hostonlyif create | egrep -o 'vboxnet.')
+VBoxManage hostonlyif ipconfig $vboxnet --ip 192.168.63.1
+VBoxManage dhcpserver add --ifname $vboxnet --ip 192.168.63.99 --netmask 255.255.255.0 --lowerip 192.168.63.101 --upperip 192.168.63.254
+```
