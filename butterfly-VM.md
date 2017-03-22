@@ -75,11 +75,16 @@ $ pip install -U pip
 $ pip install -r requirements.txt
 $ pip install -e .
 
+
+
+
+
+
 # Make the VM from the command line
 
 - Download [virtualbox](https://www.virtualbox.org/wiki/Downloads)
 
-Create a new host-only network in the IPv4 range `192.168.63`.
+Create a new host-only network
 ```
 vboxnet=$(VBoxManage hostonlyif create | egrep -o 'vboxnet.')
 vboxip=$(VBoxManage list hostonlyifs | egrep -o '192\.168\.[^.]*' | tail -1)
