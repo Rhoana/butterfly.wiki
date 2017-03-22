@@ -16,5 +16,5 @@ pip install -r docs/requirements.txt
 
 This generates a local copy of the docs and serves them on port 1337.
 ```
-sphinx-autobuild docs/source/ docs/build/ -p 1337 -EH 0.0.0.0 -i **/global.rst -z ../bfly
+sphinx-autobuild docs/source/ docs/build/ -p 1337 -EH 0.0.0.0 -i **/global.rst -z bfly
 ```
