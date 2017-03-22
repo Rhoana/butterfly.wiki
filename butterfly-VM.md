@@ -75,7 +75,8 @@ $ pip install -U pip
 $ pip install -r requirements.txt
 $ pip install -e .
 
-# Set up ssh from the command line
+# Make the VM from the command line
+
 - Download [virtualbox](https://www.virtualbox.org/wiki/Downloads)
 
 Create a new host-only network in the IPv4 range `192.168.63`.
@@ -89,3 +90,37 @@ Continue by enabling DHCP for your host-only network:
 VBoxManage dhcpserver add --enable --ifname $vboxnet --ip $vboxip.99 --netmask 255.255.255.0 --lowerip $vboxip.101 --upperip $vboxip.254
 ```
 
+### Now set up the virtual machine
+```
+vdifile=./bfly/bfly.vdi
+isofile=./ubuntu-16.04.2-server-amd64.iso
+VBoxManage createvm --name 'bfly' --register
+VBoxManage modifyvm 'bfly' --ostype Ubuntu_64
+VBoxManage modifyvm 'bfly' --memory 1024 --acpi on --boot1 dvd
+```
+
+- Set up host-only adapter
+```
+VBoxManage modifyvm 'bfly' --nic1 hostonly --nic2 nat
+VBoxManage modifyvm 'bfly' --hostonlyadapter1 $vboxnet
+```
+
+- Set up the hard drive and disk drive
+```
+VBoxManage createhd --filename $vdifile --size 10000
+VBoxManage storagectl 'bfly' --name "IDE Controller" --add ide
+VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 0 --device 0 --type hdd --medium $vdifile
+VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 1 --device 0 --type dvddrive --medium $isofile
+```
+
+- Run the installation open the browser
+```
+VBoxHeadless --startvm 'bfly' &
+ssh -L 3389:127.0.0.1:3389
+```
+
+- Eject the iso disk image and shutdown
+```
+VBoxManage modifyvm 'bfly' --dvd none
+VBoxManage controlvm 'bfly' poweroff
+```
