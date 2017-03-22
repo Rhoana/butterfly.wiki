@@ -15,7 +15,7 @@
 
 - Add a few lines to `/etc/network/interface`
 ```
-printf '\n\n%s\n%s' 'auto enp0s8' 'iface enp0s8 inet dhcp' >> lol   
+sudo printf '\n\n%s\n%s' 'auto enp0s8' 'iface enp0s8 inet dhcp' >> lol   
 ```
 
 
