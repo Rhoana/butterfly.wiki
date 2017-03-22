@@ -31,6 +31,8 @@
     sudo ifup enp0s8
     ```
 
+- `ssh butterfly@192.168.59.103`
+
 
 
 # guest additions
