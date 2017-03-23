@@ -95,7 +95,7 @@ VBoxManage modifyvm 'bfly' --memory 1024 --acpi on --boot1 dvd
 ```
 
 ## With SSH: you need a host-only network
-Skip to 
+Skip to [setting up the virtual machine](#set-up-the-virtual-machine)
 ```
 vboxnet=$(VBoxManage hostonlyif create | egrep -o 'vboxnet.')
 vboxip=$(VBoxManage list hostonlyifs | egrep -o '192\.168\.[^.]*' | tail -1)
