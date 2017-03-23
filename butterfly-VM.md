@@ -148,7 +148,7 @@ xfreerdp /v:remote.server.example.com:2001 /u:remote_user /p:remote_user_passwor
 ## Run the installation locally
 
 ```
-VBoxManage startvm 'bfly';
+VBoxManage startvm $bflyvm;
 ```
 
 ## Install the Ubuntu 16.04 iso
@@ -157,9 +157,15 @@ VBoxManage startvm 'bfly';
 
 - Eject the iso disk image
 ```
-VBoxManage modifyvm 'bfly' --dvd none;
+VBoxManage modifyvm $bflyvm --dvd none;
 ```
 - Shutdown the bfly VM
 ```
-VBoxManage controlvm 'bfly' poweroff;
+VBoxManage controlvm $bflyvm poweroff;
 ```
+- Reset the bfly VM
+```
+VBoxManage controlvm $bflyvm reset;
+```
+
+If you need to start over, delete the vm `VBoxManage unregistervm $bflyvm --delete`
