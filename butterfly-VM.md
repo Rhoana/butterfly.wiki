@@ -187,6 +187,8 @@ VBoxManage startvm $bflyvm;
 - No automatic updates
 - Software Selection
     - __if ssh:__ OpenSSH Server
+- Grub Boot Loader: yes
+
 
 
 ## Final installation steps
