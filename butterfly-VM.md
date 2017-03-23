@@ -264,9 +264,9 @@ VBoxManage sharedfolder add $bflyvm --name bfly_data --hostpath $hostpath --auto
 On the virtual machine, mount the guest additions drive. 
 ```bash
 sudo mkdir /mnt/dvd
-mount /dev/dvd /mnt/dvd
+sudo mount /dev/dvd /mnt/dvd
 cd /mnt/dvd
-./VBoxLinuxAdditions.run
+sudo ./VBoxLinuxAdditions.run
 ```
 
 And mount the shared folder
