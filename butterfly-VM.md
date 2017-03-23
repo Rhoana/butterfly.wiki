@@ -57,72 +57,90 @@ $ pip install -e .
 
 - Install a packaged [virtualbox](https://www.virtualbox.org/wiki/Downloads) on your Linux, MacOS, or Windows server.
 - This will give you the `VBoxManage` command, which you will use to set up the bfly VM.
+ 
+## Declare some parameters
+
+```bash
+bflyvm=bfly
+vdifile=$bflyvm/$bflyvm.vdi;
+isofile=ubuntu-16.04.2-server-amd64.iso;
+ostype=Ubuntu_64;
+```
+Even if your host server has a 64-bit processor, there are [many reasons](http://askubuntu.com/questions/553469/this-kernel-requires-an-x86-64-cpu-but-only-detected-an-i686-cpu#question) why you may not be able to host a 64-bit vm without further configuration. If your BIOS or motherboard simply won't support it, set `ostype=Ubuntu;` and `isofile=ubuntu-16.04.2-server-i386.iso`
 
 ## Make the virtual machine
 
-```
-VBoxManage createvm --name 'bfly' --register;
-VBoxManage modifyvm 'bfly' --ostype Ubuntu_64;
-VBoxManage modifyvm 'bfly' --memory 1024;
-VBoxManage modifyvm 'bfly' --acpi on --boot1 dvd;
+```bash
+VBoxManage createvm --name $bflyvm --register;
+VBoxManage modifyvm $bflyvm --acpi on --boot1 dvd;
+VBoxManage modifyvm $bflyvm --ostype $ostype;
+VBoxManage modifyvm $bflyvm --memory 1024;
 ```
 
 ## With SSH: you need a host-only network
 If you don't need ssh, continue to [set up the virtual machine](#set-up-the-virtual-machine).
-```
+
+Create a new host-only network and get the ip.
+
+```bash
 vboxnet=$(VBoxManage hostonlyif create | egrep -o 'vboxnet.'); 
 vboxip=$(VBoxManage list hostonlyifs | egrep -o '192\.168\.[^.]*' | tail -1);
 ```
 
 Continue by enabling DHCP for your host-only network:
-```
+
+```bash
 VBoxManage dhcpserver add --enable --ifname $vboxnet --ip $vboxip.99 --netmask 255.255.255.0 --lowerip $vboxip.101 --upperip $vboxip.254;
 ```
 
 - Set up host-only adapter
-```
-VBoxManage modifyvm 'bfly' --nic1 hostonly --nic2 nat;
-VBoxManage modifyvm 'bfly' --hostonlyadapter1 $vboxnet;
+
+```bash
+VBoxManage modifyvm $bflyvm --nic1 hostonly --nic2 nat;
+VBoxManage modifyvm $bflyvm --hostonlyadapter1 $vboxnet;
 ```
 
 ## Set up the virtual machine
 
 - cd to the VirtualBox VMs directory and get the iso file
-```
+
+```bash
 cd $HOME/VirtualBox\ VMs;
-vdifile=bfly/bfly.vdi;
-isofile=ubuntu-16.04.2-server-amd64.iso;
 wget http://mirrors.lug.mtu.edu/ubuntu-releases/16.04.2/$isofile;
 ```
 
 - Set up the hard drive and disk drive
-```
+
+```bash
 VBoxManage createhd --filename $vdifile --size 10000;
-VBoxManage storagectl 'bfly' --name "IDE Controller" --add ide;
-VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 0 --device 0 --type hdd --medium $vdifile;
-VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 1 --device 0 --type dvddrive --medium $isofile;
+VBoxManage storagectl $bflyvm --name "IDE Controller" --add ide;
+VBoxManage storageattach $bflyvm --storagectl "IDE Controller" --port 0 --device 0 --type hdd --medium $vdifile;
+VBoxManage storageattach $bflyvm --storagectl "IDE Controller" --port 1 --device 0 --type dvddrive --medium $isofile;
 ```
 
 ## Run the installation on a remote desktop server
 If you don't need a remote server, instead [run the installation locally](#run-the-installation-locally).
 
 Install the RDP extension pack:
-```
+
+```bash
 extpack=Oracle_VM_VirtualBox_Extension_Pack-5.1.18-114002.vbox-extpack;
 wget http://download.virtualbox.org/virtualbox/5.1.18/$extpack;
 sudo VBoxManage extpack install $extpack;
 ```
 
 Start the Remote Desktop Protocol Server
-```
-VBoxManage modifyvm 'bfly' --vrdeauthtype external;
-VBoxManage modifyvm 'bfly' --vrdeport 2001;
-VBoxHeadless --startvm 'bfly' --vrde on;
+
+```bash
+VBoxManage modifyvm $bflyvm --vrdeauthtype external;
+VBoxManage modifyvm $bflyvm --vrdeport 2001;
+VBoxHeadless --startvm $bflyvm --vrde on;
 ```
 You must see `VRDE server is listening on port 2001`  
 After you see the above on the server, switch to a client with a Graphical User Interface.  
 Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your Linux, MacOS, or Windows Client. This will give you the `xfreerdp` command, which you'll use once to install Ubuntu.
-```
+
+```bash
 xfreerdp /v:remote.server.example.com:2001 /u:remote_user /p:remote_user_password;
 ```
 
