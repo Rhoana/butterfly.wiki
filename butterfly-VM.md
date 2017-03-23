@@ -62,7 +62,7 @@ $ pip install -e .
 ## Declare some parameters
 
 ```bash
-bflyvm=bfly;
+bflyvm=butterfly;
 vdifile=$bflyvm/$bflyvm.vdi;
 isofile=ubuntu-16.04.2-server-amd64.iso;
 ostype=Ubuntu_64;
@@ -151,21 +151,17 @@ VBoxManage modifyvm $bflyvm --vrdeauthtype external;
 VBoxManage modifyvm $bflyvm --vrdeport $port;
 VBoxHeadless --startvm $bflyvm --vrde on;
 ```
-You must see `VRDE server is listening on port {port}`, where {port} is $port.  
+You must see `VRDE server is listening on port {port}`, where {port} is `$port`.  
 
 If you're having authentication problems on localhost, set `VBoxManage modifyvm $bflyvm --vrdeauthtype null;` to remove all authentication.
 
 After you see the above on the server, switch to a client with a Graphical User Interface.  
 Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your Linux, MacOS, or Windows Client. This will give you the `xfreerdp` command, which you'll use once to install Ubuntu.
-
+This syntax works for `xfreerdp>=1.2.0`. The older syntax for lower versions can be found here.  
 ```bash
-port=2001;
-uremote=John;
-premote=JohnPassword;
-hremote=server.example.com;
-
-xfreerdp /v:$host:$port /u:$uremote /p:$JohnPassword;
+xfreerdp /v:{host}:{port} /u:{uremote} /p:{upassword};
 ```
+Where {port} is the same as the server, {host} is a registered name or IP address of the server, and {uremote} and {upassword} are any username and password on the host server.
 
 ## Run the installation locally
 
@@ -193,6 +189,7 @@ VBoxManage startvm $bflyvm;
 - No automatic updates
 - Software Selection
     - __if ssh:__ OpenSSH Server
+    - standard system utilities
 - Grub Boot Loader: yes
 
 
