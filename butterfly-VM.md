@@ -7,8 +7,7 @@
 # TL;DR
 
 ```
-# configure VirtualBox w/ Ubuntu 64 bit, 1 GB RAM, no sound, 2 cores
-# this is for 64-bit version
+# configure VirtualBox w/ Ubuntu (preferred 64-bit), 1 GB RAM (is enough!), no sound, 2 cores
 
 ### 1) install ubuntu
 
@@ -19,7 +18,7 @@
 $ sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r)
 $ mount /dev/cdrom /media/cdrom
 $ sudo sh ./VBoxLinuxAdditions.run
-$ # verify installation
+# verify installation
 $ lsmod | grep vboxguest
 
 ### 3) mount shared folder
