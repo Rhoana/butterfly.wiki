@@ -122,11 +122,20 @@ VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 0 --device 
 VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 1 --device 0 --type dvddrive --medium $isofile
 ```
 
-- Run the installation on a remote desktop server
+$$ Run the installation on a remote desktop server
+
+Download the [RDP extension pack](http://download.virtualbox.org/virtualbox/5.1.18/Oracle_VM_VirtualBox_Extension_Pack-5.1.18-114002.vbox-extpack)
 ```
 VBoxHeadless --startvm 'bfly' &
 ```
 
+## Run the installation locally
+
+- Open Oracle VM VirtualBox Manager
+    - Click "Start"
+    - Install Ubuntu
+
+## General Command line utilities 
 - Eject the iso disk image and shutdown
 ```
 VBoxManage modifyvm 'bfly' --dvd none
