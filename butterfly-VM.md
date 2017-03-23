@@ -21,14 +21,15 @@ $ sudo sh ./VBoxLinuxAdditions.run
 # verify installation
 $ lsmod | grep vboxguest
 
-### 3) mount shared folder
+### 3) add shared folder bfly_data pointing to path on host
+### 4) mount shared folder 
 
 $ cd
 $ mkdir bfly_data
 $ sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
 
 
-### 4) setup butterfly
+### 5) setup butterfly
 
 $ sudo apt-get install virtualenv
 $ sudo apt-get install python-pip
@@ -51,7 +52,7 @@ $ pip install -U pip
 $ pip install -r requirements.txt
 $ pip install -e .
 
-### 5) every time when new data is added
+### 6) every time when new data is added
 $ bfly -e /home/butterfly/bfly_data -o /home/butterfly/.rh-config.yaml
 ```
 
@@ -70,7 +71,6 @@ $ bfly -e /home/butterfly/bfly_data -o /home/butterfly/.rh-config.yaml
 # guest additions
 
 download .iso + mount on host as cd
-
 ```
 $ sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r)
 $ mount /dev/cdrom /media/cdrom
@@ -79,12 +79,11 @@ $ # verify installation
 $ lsmod | grep vboxguest
 ```
 
-# mount shared folder
-
+Mount the shared folder
 ```
-$ cd
-$ mkdir bfly_data
-$ sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
+cd
+mkdir bfly_data
+sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
 ```
 
 # set up butterfly
@@ -267,7 +266,7 @@ VBoxManage controlvm $bflyvm poweroff;
 VBoxManage modifyvm $bflyvm --dvd none;
 ```
 
-If you don't want a remote mount, you're done! [Additional tips](#additional-tips)
+If you don't want a remote mount, you're ready to [install butterfly](#install-butterfly)
 
 ## With remote mount (guest additions)
 ```bash
@@ -295,9 +294,21 @@ Connect in the VirtualBox window that opens.
 On the virtual machine, mount the guest additions drive. 
 ```bash
 sudo mkdir /mnt/dvd
-mount -t iso9660 -o ro /dev/dvd /mnt/dvd
+mount /dev/dvd /mnt/dvd
 cd /mnt/dvd
+./VBoxLinuxAdditions.run
 ```
+
+And mount the shared folder
+```
+cd
+mkdir bfly_data
+sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
+```
+
+## Install butterfly
+
+
 
 ## Additional tips
 
