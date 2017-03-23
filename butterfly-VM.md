@@ -151,9 +151,9 @@ Start the Remote Desktop Protocol Server
 port=2001
 VBoxManage modifyvm $bflyvm --vrdeauthtype external;
 VBoxManage modifyvm $bflyvm --vrdeport $port;
-VBoxHeadless --startvm $bflyvm --vrde on;
+nohup VBoxHeadless --startvm $bflyvm --vrde on & tail -f nohup.out;
 ```
-You must see `VRDE server is listening on port {port}`, where {port} is `$port`.  
+When you see `VRDE server is listening on port {port}`, where {port} is `$port`, hit control+C to close the log. The server will continue to run in the background until shutdown.
 
 If you're having authentication problems on localhost, set `VBoxManage modifyvm $bflyvm --vrdeauthtype null;` to remove all authentication.
 
@@ -194,21 +194,48 @@ VBoxManage startvm $bflyvm;
     - standard system utilities
 - Grub Boot Loader: yes
 
+## Clean up installation steps
 
+Now, return to a shell on the server where the vm is hosted.
 
-## Final installation steps
-
-- Eject the iso disk image
-```
+- Shut down the server and eject the iso disk image
+```bash
+VBoxManage controlvm $bflyvm poweroff;
 VBoxManage modifyvm $bflyvm --dvd none;
 ```
-- Shut down the bfly VM
+
+## With remote mount (guest additions)
+```bash
+guestadd=/usr/share/virtualbox/VBoxGuestAdditions.iso
+VBoxManage storageattach $bflyvm --storagectl "IDE Controller" \
+    --port 1 --device 0 --type hdd --medium $guestadd
 ```
-VBoxManage controlvm $bflyvm poweroff;
+
+### If remote, start the virtual machine
 ```
-- Reset the bfly VM
+VBoxHeadless --startvm $bflyvm 
 ```
-VBoxManage controlvm $bflyvm reset;
+On the remote client, again connect with:
+```bash
+xfreerdp /v:{host}:{port} /u:{uremote} /p:{upassword};
 ```
+
+#### If local, start the virtual machine
+```bash
+VBoxManage startvm $bflyvm;
+```
+Connect in the VirtualBox window that opens.
+
+## Continue remote mount (guest additions)
+On the virtual machine, mount the guest additions drive. 
+```bash
+sudo mkdir /mnt/dvd
+mount -t iso9660 -o ro /dev/dvd /mnt/dvd
+cd /mnt/dvd
+```
+
+## Additional tips
+
+Later, you can always reset the vm `VBoxManage controlvm $bflyvm reset`
 
 If you need to start over, delete the vm `VBoxManage unregistervm $bflyvm --delete`
