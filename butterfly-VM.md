@@ -137,25 +137,28 @@ Start the Remote Desktop Protocol Server
 ```
 VBoxHeadless --startvm 'bfly' --vrde on
 ```
-You must see the below to know things are working:
-```
-VRDE server is listening on port 3389.
-```
+You must see `VRDE server is listening on port 3389`  
 After you see the above on the server, switch to a client with a Graphical User Interface.  
-Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your Linux, MacOS, or Windows Client.
+Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your Linux, MacOS, or Windows Client. This will give you the `xfreerdp` command.
 ```
 xfreerdp /v:127.0.0.1:3389 /u:John
 ```
 
 ## Run the installation locally
 
-- Open Oracle VM VirtualBox Manager
-    - Click "Start"
-    - Install Ubuntu
+```
+VBoxManage startvm 'bfly'
+```
 
-## General Command line utilities 
-- Eject the iso disk image and shutdown
+## Install the Ubuntu 16.04 iso
+
+## Final installation steps
+
+- Eject the iso disk image
 ```
 VBoxManage modifyvm 'bfly' --dvd none
+```
+- Shutdown the bfly VM
+```
 VBoxManage controlvm 'bfly' poweroff
 ```
