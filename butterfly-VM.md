@@ -123,6 +123,7 @@ VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 1 --device 
 ```
 
 ## Run the installation on a remote desktop server
+Without a remote server, instead [run the installation locally](#run-the-installation-locally)
 
 Install the RDP extension pack:
 ```
@@ -142,7 +143,6 @@ Download and install xfreerdp on your system.
 ```
 xfreerdp /v:127.0.0.1:3389 /u:John
 ```
-
 
 ## Run the installation locally
 
