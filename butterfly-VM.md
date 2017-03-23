@@ -204,6 +204,8 @@ VBoxManage controlvm $bflyvm poweroff;
 VBoxManage modifyvm $bflyvm --dvd none;
 ```
 
+If you don't want a remote mount, you're done! [Additional tips](#additional-tips)
+
 ## With remote mount (guest additions)
 ```bash
 guestadd=/usr/share/virtualbox/VBoxGuestAdditions.iso
@@ -220,7 +222,7 @@ On the remote client, again connect with:
 xfreerdp /v:{host}:{port} /u:{uremote} /p:{upassword};
 ```
 
-#### If local, start the virtual machine
+### If local, start the virtual machine
 ```bash
 VBoxManage startvm $bflyvm;
 ```
