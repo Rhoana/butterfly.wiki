@@ -106,7 +106,7 @@ VBoxManage dhcpserver add --enable --ifname $vboxnet --ip $vboxip.99 --netmask 2
 - Set up host-only adapter
 
 ```bash
-VBoxManage modifyvm $bflyvm --nic1 hostonly --nic2 nat;
+VBoxManage modifyvm $bflyvm --nic1 nat --nic2 hostonly;
 VBoxManage modifyvm $bflyvm --hostonlyadapter1 $vboxnet;
 ```
 
