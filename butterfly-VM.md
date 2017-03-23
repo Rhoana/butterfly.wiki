@@ -84,7 +84,18 @@ $ pip install -e .
 
 - Download [virtualbox](https://www.virtualbox.org/wiki/Downloads)
 
-Create a new host-only network
+## Make the virtual machine
+
+```
+vdifile=./bfly/bfly.vdi
+isofile=./ubuntu-16.04.2-server-amd64.iso
+VBoxManage createvm --name 'bfly' --register
+VBoxManage modifyvm 'bfly' --ostype Ubuntu_64
+VBoxManage modifyvm 'bfly' --memory 1024 --acpi on --boot1 dvd
+```
+
+## With SSH: you need a host-only network
+Skip to 
 ```
 vboxnet=$(VBoxManage hostonlyif create | egrep -o 'vboxnet.')
 vboxip=$(VBoxManage list hostonlyifs | egrep -o '192\.168\.[^.]*' | tail -1)
@@ -95,20 +106,13 @@ Continue by enabling DHCP for your host-only network:
 VBoxManage dhcpserver add --enable --ifname $vboxnet --ip $vboxip.99 --netmask 255.255.255.0 --lowerip $vboxip.101 --upperip $vboxip.254
 ```
 
-### Now set up the virtual machine
-```
-vdifile=./bfly/bfly.vdi
-isofile=./ubuntu-16.04.2-server-amd64.iso
-VBoxManage createvm --name 'bfly' --register
-VBoxManage modifyvm 'bfly' --ostype Ubuntu_64
-VBoxManage modifyvm 'bfly' --memory 1024 --acpi on --boot1 dvd
-```
-
 - Set up host-only adapter
 ```
 VBoxManage modifyvm 'bfly' --nic1 hostonly --nic2 nat
 VBoxManage modifyvm 'bfly' --hostonlyadapter1 $vboxnet
 ```
+
+## Set up the virtual machine
 
 - Set up the hard drive and disk drive
 ```
