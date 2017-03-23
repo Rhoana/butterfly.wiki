@@ -104,7 +104,7 @@ VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 1 --device 
 ```
 
 ## Run the installation on a remote desktop server
-Without a remote server, instead [run the installation locally](#run-the-installation-locally)
+If you don't need a remote server, instead [run the installation locally](#run-the-installation-locally).
 
 Install the RDP extension pack:
 ```
