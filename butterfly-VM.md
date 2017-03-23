@@ -133,16 +133,22 @@ sudo VBoxManage extpack install $extpack;
 Start the Remote Desktop Protocol Server
 
 ```bash
+port=2001
 VBoxManage modifyvm $bflyvm --vrdeauthtype external;
-VBoxManage modifyvm $bflyvm --vrdeport 2001;
+VBoxManage modifyvm $bflyvm --vrdeport $port;
 VBoxHeadless --startvm $bflyvm --vrde on;
 ```
-You must see `VRDE server is listening on port 2001`  
+You must see `VRDE server is listening on port {port}`, where {port} is $port.  
 After you see the above on the server, switch to a client with a Graphical User Interface.  
 Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your Linux, MacOS, or Windows Client. This will give you the `xfreerdp` command, which you'll use once to install Ubuntu.
 
 ```bash
-xfreerdp /v:remote.server.example.com:2001 /u:remote_user /p:remote_user_password;
+port=2001;
+uremote=John;
+premote=JohnPassword;
+hremote=server.example.com;
+
+xfreerdp /v:$host:$port /u:$uremote /p:$JohnPassword;
 ```
 
 ## Run the installation locally
