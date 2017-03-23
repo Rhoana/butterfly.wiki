@@ -172,7 +172,7 @@ VBoxManage startvm $bflyvm;
 - Select Language
 - Install Ubuntu Server
 - Language, Location, keyboard, waiting
-- _if ssh:_ Choose enp0s3 network interface for installation
+- __if ssh:__ Choose enp0s3 network interface for installation
 - Hostname: `butterfly`
 - Username: `butterfly`
 - Password: `butterfly`
