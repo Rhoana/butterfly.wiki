@@ -126,7 +126,11 @@ $$ Run the installation on a remote desktop server
 
 Download the [RDP extension pack](http://download.virtualbox.org/virtualbox/5.1.18/Oracle_VM_VirtualBox_Extension_Pack-5.1.18-114002.vbox-extpack)
 ```
-VBoxHeadless --startvm 'bfly' &
+VBoxHeadless --startvm 'bfly' --vrde on
+```
+When you see this, switch to a machine with a Graphical User Interface. 
+```
+VRDE server is listening on port 3389.
 ```
 
 ## Run the installation locally
