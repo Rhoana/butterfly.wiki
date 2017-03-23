@@ -275,6 +275,15 @@ mkdir bfly_data
 sudo mount -t vboxsf bfly_data bfly_data
 ```
 
+If not ssh, continue to [install butterfly](#install-butterfly) 
+
+## If ssh, set up second network adapter 
+```bash
+sudo printf '\n\n%s\n%s' 'auto enp0s8' 'iface enp0s8 inet dhcp' >> /etc/network/interfaces
+sudo ifup enp0s8
+```
+
+
 ## Install butterfly
 
 Get the basic python packages
