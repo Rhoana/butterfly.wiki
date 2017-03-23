@@ -160,7 +160,7 @@ Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wi
 ```bash
 xfreerdp /v:{host}:{port} /u:{uremote} /p:{upassword};
 ```
-The above syntax works for `xfreerdp>=1.2.0`. Older versions would need `xfreerdp {host}:{port} -u {uremote} -p {upassword};`  
+The above syntax works for `xfreerdp>=1.2.0`. Older versions need `xfreerdp {host}:{port} -u {uremote} -p {upassword};`  
 Regardless, {port} is the same as the server, {host} is a registered name or IP address of the server, and {uremote} and {upassword} are any username and password on the host server.
 
 ## Run the installation locally
