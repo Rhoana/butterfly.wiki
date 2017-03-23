@@ -21,15 +21,16 @@ $ sudo sh ./VBoxLinuxAdditions.run
 # verify installation
 $ lsmod | grep vboxguest
 
-### 3) add shared folder bfly_data pointing to path on host
-### 4) mount shared folder 
+### 3) mount shared folder 
+
+# add shared folder bfly_data pointing to path on host
 
 $ cd
 $ mkdir bfly_data
 $ sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
 
 
-### 5) setup butterfly
+### 4) setup butterfly
 
 $ sudo apt-get install virtualenv
 $ sudo apt-get install python-pip
@@ -52,7 +53,7 @@ $ pip install -U pip
 $ pip install -r requirements.txt
 $ pip install -e .
 
-### 6) every time when new data is added
+### 5) every time when new data is added
 $ bfly -e /home/butterfly/bfly_data -o /home/butterfly/.rh-config.yaml
 ```
 
