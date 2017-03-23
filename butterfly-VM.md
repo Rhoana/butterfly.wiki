@@ -122,16 +122,27 @@ VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 0 --device 
 VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 1 --device 0 --type dvddrive --medium $isofile
 ```
 
-$$ Run the installation on a remote desktop server
+## Run the installation on a remote desktop server
 
-Download the [RDP extension pack](http://download.virtualbox.org/virtualbox/5.1.18/Oracle_VM_VirtualBox_Extension_Pack-5.1.18-114002.vbox-extpack)
+Install the RDP extension pack:
+```
+wget http://download.virtualbox.org/virtualbox/5.1.18/Oracle_VM_VirtualBox_Extension_Pack-5.1.18-114002.vbox-extpack
+```
+
+Start the Remote Desktop Protocol Server
 ```
 VBoxHeadless --startvm 'bfly' --vrde on
 ```
-When you see this, switch to a machine with a Graphical User Interface. 
+You must see the below to know things are working:
 ```
 VRDE server is listening on port 3389.
 ```
+After you see the above, switch to a machine with a Graphical User Interface. 
+Download and install xfreerdp on your system.
+```
+xfreerdp /v:127.0.0.1:3389 /u:John
+```
+
 
 ## Run the installation locally
 
