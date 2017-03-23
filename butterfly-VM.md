@@ -61,46 +61,46 @@ $ pip install -e .
 ## Make the virtual machine
 
 ```
-VBoxManage createvm --name 'bfly' --register
-VBoxManage modifyvm 'bfly' --ostype Ubuntu_64
-VBoxManage modifyvm 'bfly' --memory 1024 
-VBoxManage modifyvm 'bfly' --acpi on --boot1 dvd
+VBoxManage createvm --name 'bfly' --register;
+VBoxManage modifyvm 'bfly' --ostype Ubuntu_64;
+VBoxManage modifyvm 'bfly' --memory 1024;
+VBoxManage modifyvm 'bfly' --acpi on --boot1 dvd;
 ```
 
 ## With SSH: you need a host-only network
 Without ssh, continue to [set up the virtual machine](#set-up-the-virtual-machine).
 ```
-vboxnet=$(VBoxManage hostonlyif create | egrep -o 'vboxnet.')
-vboxip=$(VBoxManage list hostonlyifs | egrep -o '192\.168\.[^.]*' | tail -1)
+vboxnet=$(VBoxManage hostonlyif create | egrep -o 'vboxnet.'); 
+vboxip=$(VBoxManage list hostonlyifs | egrep -o '192\.168\.[^.]*' | tail -1);
 ```
 
 Continue by enabling DHCP for your host-only network:
 ```
-VBoxManage dhcpserver add --enable --ifname $vboxnet --ip $vboxip.99 --netmask 255.255.255.0 --lowerip $vboxip.101 --upperip $vboxip.254
+VBoxManage dhcpserver add --enable --ifname $vboxnet --ip $vboxip.99 --netmask 255.255.255.0 --lowerip $vboxip.101 --upperip $vboxip.254;
 ```
 
 - Set up host-only adapter
 ```
-VBoxManage modifyvm 'bfly' --nic1 hostonly --nic2 nat
-VBoxManage modifyvm 'bfly' --hostonlyadapter1 $vboxnet
+VBoxManage modifyvm 'bfly' --nic1 hostonly --nic2 nat;
+VBoxManage modifyvm 'bfly' --hostonlyadapter1 $vboxnet;
 ```
 
 ## Set up the virtual machine
 
-- cd to the VirtualBox VMs directory and get the isofile
+- cd to the VirtualBox VMs directory and get the iso file
 ```
-cd $HOME/VirtualBox\ VMs
-vdifile=$bfly/bfly.vdi
-isofile=ubuntu-16.04.2-server-amd64.iso
-wget http://mirrors.lug.mtu.edu/ubuntu-releases/16.04.2/$isofile
+cd $HOME/VirtualBox\ VMs;
+vdifile=$bfly/bfly.vdi;
+isofile=ubuntu-16.04.2-server-amd64.iso;
+wget http://mirrors.lug.mtu.edu/ubuntu-releases/16.04.2/$isofile;
 ```
 
 - Set up the hard drive and disk drive
 ```
-VBoxManage createhd --filename $vdifile --size 10000
-VBoxManage storagectl 'bfly' --name "IDE Controller" --add ide
-VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 0 --device 0 --type hdd --medium $vdifile
-VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 1 --device 0 --type dvddrive --medium $isofile
+VBoxManage createhd --filename $vdifile --size 10000;
+VBoxManage storagectl 'bfly' --name "IDE Controller" --add ide;
+VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 0 --device 0 --type hdd --medium $vdifile;
+VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 1 --device 0 --type dvddrive --medium $isofile;
 ```
 
 ## Run the installation on a remote desktop server
@@ -108,27 +108,27 @@ Without a remote server, instead [run the installation locally](#run-the-install
 
 Install the RDP extension pack:
 ```
-extpack=Oracle_VM_VirtualBox_Extension_Pack-5.1.18-114002.vbox-extpack
-wget http://download.virtualbox.org/virtualbox/5.1.18/$extpack
-VBoxManage extpack install $extpack
+extpack=Oracle_VM_VirtualBox_Extension_Pack-5.1.18-114002.vbox-extpack;
+wget http://download.virtualbox.org/virtualbox/5.1.18/$extpack;
+VBoxManage extpack install $extpack;
 ```
 
 Start the Remote Desktop Protocol Server
 ```
-VBoxManage modifyvm 'bfly' --vrdeport 2001
-VBoxHeadless --startvm 'bfly' --vrde on
+VBoxManage modifyvm 'bfly' --vrdeport 2001;
+VBoxHeadless --startvm 'bfly' --vrde on;
 ```
 You must see `VRDE server is listening on port 2001`  
 After you see the above on the server, switch to a client with a Graphical User Interface.  
 Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your Linux, MacOS, or Windows Client. This will give you the `xfreerdp` command, which you'll use once to install Ubuntu.
 ```
-xfreerdp /v:127.0.0.1:2001 /u:John
+xfreerdp /v:127.0.0.1:2001 /u:John;
 ```
 
 ## Run the installation locally
 
 ```
-VBoxManage startvm 'bfly'
+VBoxManage startvm 'bfly';
 ```
 
 ## Install the Ubuntu 16.04 iso
@@ -137,9 +137,9 @@ VBoxManage startvm 'bfly'
 
 - Eject the iso disk image
 ```
-VBoxManage modifyvm 'bfly' --dvd none
+VBoxManage modifyvm 'bfly' --dvd none;
 ```
 - Shutdown the bfly VM
 ```
-VBoxManage controlvm 'bfly' poweroff
+VBoxManage controlvm 'bfly' poweroff;
 ```
