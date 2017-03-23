@@ -285,7 +285,7 @@ sudo ifup enp0s8
 
 ## Then on the host server, connect to the vm:
 ```
-ssh butterfly@$vboxid.101
+ssh butterfly@$vboxip.101
 ```
 
 
