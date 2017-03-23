@@ -157,10 +157,10 @@ If you're having authentication problems on localhost, set `VBoxManage modifyvm 
 
 After you see the above on the server, switch to a client with a Graphical User Interface.  
 Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your Linux, MacOS, or Windows Client. This will give you the `xfreerdp` command, which you'll use once to install Ubuntu.
-This syntax works for `xfreerdp>=1.2.0`. The older syntax for lower versions can be found here.  
 ```bash
 xfreerdp /v:{host}:{port} /u:{uremote} /p:{upassword};
 ```
+The above syntax works for `xfreerdp>=1.2.0`. Older versions would need `xfreerdp {host}:{port} -u {uremote} -p {upassword};`
 Where {port} is the same as the server, {host} is a registered name or IP address of the server, and {uremote} and {upassword} are any username and password on the host server.
 
 ## Run the installation locally
