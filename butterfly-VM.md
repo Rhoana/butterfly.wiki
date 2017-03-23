@@ -169,13 +169,20 @@ VBoxManage startvm $bflyvm;
 
 ## Install the Ubuntu 16.04 iso
 
+- Select Language
+- Install Ubuntu Server
+- Language, Location, keyboard, waiting
+- _if ssh:_ Choose enp0s3 network interface for installation
+- 
+
+
 ## Final installation steps
 
 - Eject the iso disk image
 ```
 VBoxManage modifyvm $bflyvm --dvd none;
 ```
-- Shutdown the bfly VM
+- Shut down the bfly VM
 ```
 VBoxManage controlvm $bflyvm poweroff;
 ```
