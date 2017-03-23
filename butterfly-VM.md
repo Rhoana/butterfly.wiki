@@ -26,7 +26,7 @@ $ sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
 
 # set up butterfly
 
-``
+```
 $ sudo apt-get install virtualenv
 $ sudo apt-get install python-pip
 
