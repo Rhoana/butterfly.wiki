@@ -144,6 +144,11 @@ cd $HOME/VirtualBox\ VMs;
 wget http://mirrors.lug.mtu.edu/ubuntu-releases/16.04.2/$isofile;
 ```
 
+- Set up port forwarding to access bfly on port 2018
+```bash
+VBoxManage modifyvm $bflyvm --natpf1 "bfly,tcp,,2018,,2018"
+```
+
 - Set up the hard drive and disk drive
 
 ```bash
@@ -301,6 +306,13 @@ pip install -U pip
 pip install -r requirements.txt
 pip install -e .
 ``` 
+
+## Run butterfly
+
+serve on port 2018
+```
+bfly 2018
+```
 
 
 ## Additional tips
