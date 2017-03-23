@@ -66,55 +66,12 @@ $ bfly -e /home/butterfly/bfly_data -o /home/butterfly/.rh-config.yaml
 
 
 
-
-
-
-# guest additions
-
-download .iso + mount on host as cd
-```
-$ sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r)
-$ mount /dev/cdrom /media/cdrom
-$ sudo sh ./VBoxLinuxAdditions.run
-$ # verify installation
-$ lsmod | grep vboxguest
-```
-
 Mount the shared folder
 ```
 cd
 mkdir bfly_data
 sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
 ```
-
-# set up butterfly
-
-```
-$ sudo apt-get install virtualenv
-$ sudo apt-get install python-pip
-
-$ cd
-$ mkdir repo
-$ cd repo
-$ git clone https://github.com/Rhoana/butterfly.git
-
-$ cd
-$ mkdir env
-$ cd env
-$ virtualenv butterfly
-$ source ~/env/butterfly/bin/activate
-
-$ cd
-$ cd repo/butterfly
-$ git checkout update_v2
-$ pip install -U pip
-$ pip install -r requirements.txt
-$ pip install -e .
-``` 
-
-
-
-
 
 # Make the VM from the command line
 
@@ -300,15 +257,50 @@ cd /mnt/dvd
 ./VBoxLinuxAdditions.run
 ```
 
+Add a shared path on the host
+```
+hostpath=/path/to/folder/
+sharedfolder add $bflyvm --name bfly_data --hostpath $hostpath --automount
+```
+
 And mount the shared folder
 ```
 cd
 mkdir bfly_data
-sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
+sudo mount -t vboxsf bfly_data bfly_data
 ```
 
 ## Install butterfly
 
+Get the basic python packages
+```
+sudo apt-get install virtualenv
+sudo apt-get install python-pip
+```
+
+Clone this repo
+```
+$ cd
+$ mkdir repo
+$ git clone https://github.com/Rhoana/butterfly.git repo/butterfly
+```
+
+Make the python environment
+```
+mkdir env
+cd env
+virtualenv butterfly
+source ~/env/butterfly/bin/activate
+```
+
+Install butterfly
+```
+cd repo/butterfly
+git checkout update_v2
+pip install -U pip
+pip install -r requirements.txt
+pip install -e .
+``` 
 
 
 ## Additional tips
