@@ -90,7 +90,7 @@ VBoxManage modifyvm 'bfly' --hostonlyadapter1 $vboxnet;
 - cd to the VirtualBox VMs directory and get the iso file
 ```
 cd $HOME/VirtualBox\ VMs;
-vdifile=$bfly/bfly.vdi;
+vdifile=bfly/bfly.vdi;
 isofile=ubuntu-16.04.2-server-amd64.iso;
 wget http://mirrors.lug.mtu.edu/ubuntu-releases/16.04.2/$isofile;
 ```
