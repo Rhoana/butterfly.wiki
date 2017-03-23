@@ -4,6 +4,70 @@
 
 - Download the [Ubuntu 16.04 iso](http://mirrors.lug.mtu.edu/ubuntu-releases/16.04.2/ubuntu-16.04.2-server-amd64.iso)
 
+# TL;DR
+
+```
+# configure VirtualBox w/ Ubuntu 64 bit, 1 GB RAM, no sound, 2 cores
+# this is for 64-bit version
+
+### 1) install ubuntu
+
+### 2) guest additions
+
+# download .iso + mount on host as cd
+
+$ sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r)
+$ mount /dev/cdrom /media/cdrom
+$ sudo sh ./VBoxLinuxAdditions.run
+$ # verify installation
+$ lsmod | grep vboxguest
+
+### 3) mount shared folder
+
+$ cd
+$ mkdir bfly_data
+$ sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
+
+
+### 4) setup butterfly
+
+$ sudo apt-get install virtualenv
+$ sudo apt-get install python-pip
+
+$ cd
+$ mkdir repo
+$ cd repo
+$ git clone https://github.com/Rhoana/butterfly.git
+
+$ cd
+$ mkdir env
+$ cd env
+$ virtualenv butterfly
+$ source ~/env/butterfly/bin/activate
+
+$ cd
+$ cd repo/butterfly
+$ git checkout update_v2
+$ pip install -U pip
+$ pip install -r requirements.txt
+$ pip install -e .
+
+### 5) every time when new data is added
+$ bfly -e /home/butterfly/bfly_data -o /home/butterfly/.rh-config.yaml
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
 # guest additions
 
 download .iso + mount on host as cd
