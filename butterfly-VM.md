@@ -140,8 +140,8 @@ You must see the below to know things are working:
 ```
 VRDE server is listening on port 3389.
 ```
-After you see the above, switch to a machine with a Graphical User Interface. 
-Download and install xfreerdp on your system.
+After you see the above on the server, switch to a client with a Graphical User Interface.  
+Download and install a [pre-built xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your own client.
 ```
 xfreerdp /v:127.0.0.1:3389 /u:John
 ```
