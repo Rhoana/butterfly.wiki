@@ -82,7 +82,8 @@ $ pip install -e .
 
 # Make the VM from the command line
 
-- Download [virtualbox](https://www.virtualbox.org/wiki/Downloads)
+- Install a packaged [virtualbox](https://www.virtualbox.org/wiki/Downloads) on your Linux, MacOS, or Windows server.
+- This will give you the VBoxManage command, which you will use to set up the bfly VM.
 
 ## Make the virtual machine
 
@@ -141,7 +142,7 @@ You must see the below to know things are working:
 VRDE server is listening on port 3389.
 ```
 After you see the above on the server, switch to a client with a Graphical User Interface.  
-Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) for Linux, MacOS, or Windows.
+Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your Linux, MacOS, or Windows Client.
 ```
 xfreerdp /v:127.0.0.1:3389 /u:John
 ```
