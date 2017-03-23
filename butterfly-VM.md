@@ -173,7 +173,10 @@ VBoxManage startvm $bflyvm;
 - Install Ubuntu Server
 - Language, Location, keyboard, waiting
 - _if ssh:_ Choose enp0s3 network interface for installation
-- 
+- Partition Disks
+    - Guided - use entire disk
+    - SCSI1 (0,0,0) (sda)
+    - yes, write changes
 
 
 ## Final installation steps
