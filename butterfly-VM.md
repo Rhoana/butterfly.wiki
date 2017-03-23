@@ -307,8 +307,7 @@ git clone https://github.com/Rhoana/butterfly.git repo/butterfly
 Make the python environment
 ```
 mkdir env
-cd env
-virtualenv butterfly
+virtualenv env/butterfly
 source ~/env/butterfly/bin/activate
 ```
 
