@@ -62,7 +62,7 @@ $ pip install -e .
 ## Declare some parameters
 
 ```bash
-bflyvm=bfly
+bflyvm=bfly;
 vdifile=$bflyvm/$bflyvm.vdi;
 isofile=ubuntu-16.04.2-server-amd64.iso;
 ostype=Ubuntu_64;
