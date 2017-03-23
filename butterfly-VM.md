@@ -84,8 +84,10 @@ If you don't need ssh, continue to [set up the virtual machine](#set-up-the-virt
 ## With SSH: you need a host-only network
 
 Create a host-only network if none in `VBoxManage list hostonlyifs`
-```
-VBoxManage hostonlyif create;
+```bash
+if [[ -z $(VBoxManage list hostonlyifs) ]]; then\
+    VBoxManage hostonlyif create;\
+fi;
 ```
 
 Get the host-only network and its ip.
