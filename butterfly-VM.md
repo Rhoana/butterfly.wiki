@@ -4,56 +4,29 @@
 
 - Download the [Ubuntu 16.04 iso](http://mirrors.lug.mtu.edu/ubuntu-releases/16.04.2/ubuntu-16.04.2-server-amd64.iso)
 
-- In settings for new butterfly vm
-    - load "Virtual Optical Disk file" for Ubuntu iso
- 
-- Turn on the new vm and follow Ubuntu installation instructions
-
-# Set up ssh
-
-- VirtualBox/Preferences/Host-only Networks
-    - Adapter
-        - Ipv4 address `192.168.59.3`
-        - Ipv4 network mask `255.255.255.0`
-    - DHCP Server
-        - server address `192.168.59.99`
-        - server mask `255.255.255.0`
-        - lower address bound `192.168.59.103`
-        - upper address bound `192.168.59.254`
-
-- When the butterfly vm is powered off
-    - Add a second "Host-only adapter" for ssh
-
-- When the butterfly vm is powered on
-    - Add and start the second network interface
-    ```
-    sudo printf '\n\n%s\n%s' 'auto enp0s8' 'iface enp0s8 inet dhcp' >> /etc/network/interface
-    sudo ifup enp0s8
-    ```
-
-- `ssh butterfly@192.168.59.103`
-
-
-
 # guest additions
 
 download .iso + mount on host as cd
 
+```
 $ sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r)
 $ mount /dev/cdrom /media/cdrom
 $ sudo sh ./VBoxLinuxAdditions.run
 $ # verify installation
 $ lsmod | grep vboxguest
+```
 
 # mount shared folder
 
+```
 $ cd
 $ mkdir bfly_data
 $ sudo mount -t vboxsf bfly_data /home/butterfly/bfly_data
+```
 
+# set up butterfly
 
-# setup butterfly
-
+``
 $ sudo apt-get install virtualenv
 $ sudo apt-get install python-pip
 
@@ -74,7 +47,7 @@ $ git checkout update_v2
 $ pip install -U pip
 $ pip install -r requirements.txt
 $ pip install -e .
-
+``` 
 
 
 
@@ -88,11 +61,10 @@ $ pip install -e .
 ## Make the virtual machine
 
 ```
-vdifile=./bfly/bfly.vdi
-isofile=./ubuntu-16.04.2-server-amd64.iso
 VBoxManage createvm --name 'bfly' --register
 VBoxManage modifyvm 'bfly' --ostype Ubuntu_64
-VBoxManage modifyvm 'bfly' --memory 1024 --acpi on --boot1 dvd
+VBoxManage modifyvm 'bfly' --memory 1024 
+VBoxManage modifyvm 'bfly' --acpi on --boot1 dvd
 ```
 
 ## With SSH: you need a host-only network
@@ -115,6 +87,14 @@ VBoxManage modifyvm 'bfly' --hostonlyadapter1 $vboxnet
 
 ## Set up the virtual machine
 
+- cd to the VirtualBox VMs directory and get the isofile
+```
+cd $HOME/VirtualBox\ VMs
+vdifile=$bfly/bfly.vdi
+isofile=ubuntu-16.04.2-server-amd64.iso
+wget http://mirrors.lug.mtu.edu/ubuntu-releases/16.04.2/$isofile
+```
+
 - Set up the hard drive and disk drive
 ```
 VBoxManage createhd --filename $vdifile --size 10000
@@ -135,13 +115,14 @@ VBoxManage extpack install $extpack
 
 Start the Remote Desktop Protocol Server
 ```
+VBoxManage modifyvm 'bfly' --vrdeport 2001
 VBoxHeadless --startvm 'bfly' --vrde on
 ```
-You must see `VRDE server is listening on port 3389`  
+You must see `VRDE server is listening on port 2001`  
 After you see the above on the server, switch to a client with a Graphical User Interface.  
 Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your Linux, MacOS, or Windows Client. This will give you the `xfreerdp` command.
 ```
-xfreerdp /v:127.0.0.1:3389 /u:John
+xfreerdp /v:127.0.0.1:2001 /u:John
 ```
 
 ## Run the installation locally
