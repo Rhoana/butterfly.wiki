@@ -260,7 +260,7 @@ cd /mnt/dvd
 Add a shared path on the host
 ```
 hostpath=/path/to/folder/
-sharedfolder add $bflyvm --name bfly_data --hostpath $hostpath --automount
+VBoxManage sharedfolder add $bflyvm --name bfly_data --hostpath $hostpath --automount
 ```
 
 And mount the shared folder
