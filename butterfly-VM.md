@@ -74,8 +74,8 @@ Even if your host server has a 64-bit processor, there are [many reasons](http:/
 ```bash
 VBoxManage createvm --name $bflyvm --register;
 VBoxManage modifyvm $bflyvm --acpi on --boot1 dvd;
+VBoxManage modifyvm $bflyvm --memory 1024 --cpus 2;
 VBoxManage modifyvm $bflyvm --ostype $ostype;
-VBoxManage modifyvm $bflyvm --memory 1024;
 ```
 
 If you don't need ssh, continue to [set up the virtual machine](#set-up-the-virtual-machine).
