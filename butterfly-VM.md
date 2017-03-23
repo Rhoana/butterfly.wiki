@@ -177,7 +177,8 @@ VBoxManage startvm $bflyvm;
     - Guided - use entire disk
     - SCSI1 (0,0,0) (sda)
     - yes, write changes
-
+- HTTP Proxy Information
+    - Leave blank, continue
 
 ## Final installation steps
 
