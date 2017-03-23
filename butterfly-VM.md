@@ -66,15 +66,16 @@ bflyvm=bfly;
 vdifile=$bflyvm/$bflyvm.vdi;
 isofile=ubuntu-16.04.2-server-amd64.iso;
 ostype=Ubuntu_64;
+ncores=1;
 ```
-Even if your host server has a 64-bit processor, there are [many reasons](http://askubuntu.com/questions/553469/this-kernel-requires-an-x86-64-cpu-but-only-detected-an-i686-cpu#question) why you may not be able to host a 64-bit vm without further configuration. If your BIOS or motherboard simply won't support it, set `ostype=Ubuntu;` and `isofile=ubuntu-16.04.2-server-i386.iso`
+Even if your host server has a 64-bit processor, there are [many reasons](http://askubuntu.com/questions/553469/this-kernel-requires-an-x86-64-cpu-but-only-detected-an-i686-cpu#question) why you may not be able to host a 64-bit vm without further configuration. If your BIOS or motherboard simply won't support it, set `ostype=Ubuntu;` and `isofile=ubuntu-16.04.2-server-i386.iso`. You may also need to set ncores to 1 if v-tx is not available.
 
 ## Make the virtual machine
 
 ```bash
 VBoxManage createvm --name $bflyvm --register;
 VBoxManage modifyvm $bflyvm --acpi on --boot1 dvd;
-VBoxManage modifyvm $bflyvm --memory 1024 --cpus 2;
+VBoxManage modifyvm $bflyvm --memory 1024 --cpus $ncores;
 VBoxManage modifyvm $bflyvm --ostype $ostype;
 ```
 
