@@ -110,7 +110,7 @@ Install the RDP extension pack:
 ```
 extpack=Oracle_VM_VirtualBox_Extension_Pack-5.1.18-114002.vbox-extpack;
 wget http://download.virtualbox.org/virtualbox/5.1.18/$extpack;
-VBoxManage extpack install $extpack;
+sudo VBoxManage extpack install $extpack;
 ```
 
 Start the Remote Desktop Protocol Server
