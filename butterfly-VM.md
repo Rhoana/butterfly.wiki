@@ -171,9 +171,9 @@ Start the Remote Desktop Protocol Server
 port=2001
 VBoxManage modifyvm $bflyvm --vrdeauthtype external;
 VBoxManage modifyvm $bflyvm --vrdeport $port;
-nohup VBoxHeadless --startvm $bflyvm --vrde on & tail -f nohup.out;
+VBoxHeadless --startvm $bflyvm --vrde on &
 ```
-When you see `VRDE server is listening on port {port}`, where {port} is `$port`, hit control+C to close the log. The server will continue to run in the background until shutdown.
+The server will continue to run in the background until shutdown.
 
 If you're having authentication problems on localhost, set `VBoxManage modifyvm $bflyvm --vrdeauthtype null;` to remove all authentication.
 
