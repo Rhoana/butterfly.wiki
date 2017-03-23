@@ -254,18 +254,19 @@ VBoxManage startvm $bflyvm;
 Connect in the VirtualBox window that opens.
 
 ## Continue remote mount (guest additions)
+
+On the host, add a shared path
+```
+hostpath=/path/to/folder/
+VBoxManage sharedfolder add $bflyvm --name bfly_data --hostpath $hostpath --automount
+```
+
 On the virtual machine, mount the guest additions drive. 
 ```bash
 sudo mkdir /mnt/dvd
 mount /dev/dvd /mnt/dvd
 cd /mnt/dvd
 ./VBoxLinuxAdditions.run
-```
-
-Add a shared path on the host
-```
-hostpath=/path/to/folder/
-VBoxManage sharedfolder add $bflyvm --name bfly_data --hostpath $hostpath --automount
 ```
 
 And mount the shared folder
