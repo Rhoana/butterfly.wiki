@@ -240,7 +240,7 @@ VBoxManage storageattach $bflyvm --storagectl "IDE Controller" \
 
 ### If remote, start the virtual machine
 ```
-VBoxHeadless --startvm $bflyvm 
+VBoxHeadless --startvm $bflyvm &
 ```
 On the remote client, again connect with:
 ```bash
@@ -263,13 +263,13 @@ cd /mnt/dvd
 sudo ./VBoxLinuxAdditions.run
 ```
 
-On the host, add a shared path
+On the host, `poweroff` the virtual machine and add a shared path.
 ```
 hostpath=/path/to/folder/
 VBoxManage sharedfolder add $bflyvm --name bfly_data --hostpath $hostpath --automount
 ```
 
-And mount the shared folder
+Start the virtual machine and mount the folder from within it.
 ```
 cd
 mkdir bfly_data
@@ -333,4 +333,16 @@ bfly 2018
 
 Later, you can always reset the vm `VBoxManage controlvm $bflyvm reset`
 
+Later, you can always power off the vm `VBoxManage controlvm $bflyvm poweroff`
+
 If you need to start over, delete the vm `VBoxManage unregistervm $bflyvm --delete`
+
+### If remote, start the virtual machine
+```
+VBoxHeadless --startvm $bflyvm &
+```
+
+### If local, start the virtual machine
+```bash
+VBoxManage startvm $bflyvm;
+```
