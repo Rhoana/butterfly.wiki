@@ -77,6 +77,7 @@ VBoxManage createvm --name $bflyvm --register;
 VBoxManage modifyvm $bflyvm --acpi on --boot1 dvd;
 VBoxManage modifyvm $bflyvm --memory 1024 --cpus $ncores;
 VBoxManage modifyvm $bflyvm --ostype $ostype;
+VBoxManage modifyvm $bflyvm --nic1 nat ;
 ```
 
 If you don't need ssh, continue to [set up the virtual machine](#set-up-the-virtual-machine).
@@ -106,8 +107,8 @@ VBoxManage dhcpserver add --enable --ifname $vboxnet --ip $vboxip.99 --netmask 2
 - Set up host-only adapter
 
 ```bash
-VBoxManage modifyvm $bflyvm --nic1 nat --nic2 hostonly;
-VBoxManage modifyvm $bflyvm --hostonlyadapter1 $vboxnet;
+VBoxManage modifyvm $bflyvm --nic2 hostonly;
+VBoxManage modifyvm $bflyvm --hostonlyadapter2 $vboxnet;
 ```
 
 ## Set up the virtual machine
