@@ -283,6 +283,11 @@ sudo printf '\n\n%s\n%s' 'auto enp0s8' 'iface enp0s8 inet dhcp' >> /etc/network/
 sudo ifup enp0s8
 ```
 
+## Then on the host server, connect to the vm:
+```
+ssh butterfly@$vboxid.101
+```
+
 
 ## Install butterfly
 
