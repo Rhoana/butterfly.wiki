@@ -150,6 +150,9 @@ VBoxManage modifyvm $bflyvm --vrdeport $port;
 VBoxHeadless --startvm $bflyvm --vrde on;
 ```
 You must see `VRDE server is listening on port {port}`, where {port} is $port.  
+
+If you're having authentication problems on localhost, set `VBoxManage modifyvm $bflyvm --vrdeauthtype null;` to remove all authentication.
+
 After you see the above on the server, switch to a client with a Graphical User Interface.  
 Download and install a [packaged xfreerdp](https://github.com/FreeRDP/FreeRDP/wiki/PreBuilds#linux) on your Linux, MacOS, or Windows Client. This will give you the `xfreerdp` command, which you'll use once to install Ubuntu.
 
