@@ -78,8 +78,9 @@ VBoxManage modifyvm $bflyvm --ostype $ostype;
 VBoxManage modifyvm $bflyvm --memory 1024;
 ```
 
-## With SSH: you need a host-only network
 If you don't need ssh, continue to [set up the virtual machine](#set-up-the-virtual-machine).
+
+## With SSH: you need a host-only network
 
 Create a new host-only network and get the ip.
 
@@ -119,8 +120,9 @@ VBoxManage storageattach $bflyvm --storagectl "IDE Controller" --port 0 --device
 VBoxManage storageattach $bflyvm --storagectl "IDE Controller" --port 1 --device 0 --type dvddrive --medium $isofile;
 ```
 
-## Run the installation on a remote desktop server
 If you don't need a remote server, instead [run the installation locally](#run-the-installation-locally).
+
+## With a remote desktop server
 
 Install the RDP extension pack:
 
