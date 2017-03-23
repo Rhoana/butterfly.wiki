@@ -77,7 +77,7 @@ VBoxManage createvm --name $bflyvm --register;
 VBoxManage modifyvm $bflyvm --acpi on --boot1 dvd;
 VBoxManage modifyvm $bflyvm --memory 1024 --cpus $ncores;
 VBoxManage modifyvm $bflyvm --ostype $ostype;
-VBoxManage modifyvm $bflyvm --nic1 nat ;
+VBoxManage modifyvm $bflyvm --nic1 nat;
 ```
 
 If you don't need ssh, continue to [set up the virtual machine](#set-up-the-virtual-machine).
