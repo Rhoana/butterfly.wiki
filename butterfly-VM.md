@@ -57,6 +57,7 @@ $ pip install -e .
 
 - Install a packaged [virtualbox](https://www.virtualbox.org/wiki/Downloads) on your Linux, MacOS, or Windows server.
 - This will give you the `VBoxManage` command, which you will use to set up the bfly VM.
+- Consult the [`VBoxManage` Manual](https://www.virtualbox.org/manual/) for anything not given here.
  
 ## Declare some parameters
 
