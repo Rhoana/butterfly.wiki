@@ -299,9 +299,9 @@ sudo apt-get install python-pip
 
 Clone this repo
 ```
-$ cd
-$ mkdir repo
-$ git clone https://github.com/Rhoana/butterfly.git repo/butterfly
+cd
+mkdir repo
+git clone https://github.com/Rhoana/butterfly.git repo/butterfly
 ```
 
 Make the python environment
