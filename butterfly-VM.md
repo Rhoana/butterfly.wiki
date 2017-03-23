@@ -66,16 +66,18 @@ bflyvm=butterfly;
 vdifile=$bflyvm/$bflyvm.vdi;
 isofile=ubuntu-16.04.2-server-amd64.iso;
 ostype=Ubuntu_64;
+megadisk=10000;
+megaram=1024;
 ncores=1;
 ```
-Even if your host server has a 64-bit processor, there are [many reasons](http://askubuntu.com/questions/553469/this-kernel-requires-an-x86-64-cpu-but-only-detected-an-i686-cpu#question) why you may not be able to host a 64-bit vm without further configuration. If your BIOS or motherboard simply won't support it, set `ostype=Ubuntu;` and `isofile=ubuntu-16.04.2-server-i386.iso`. You may also not set a higher `ncores` if v-tx is not available.
+Even if your host server has a 64-bit processor, there are [many reasons](http://askubuntu.com/questions/553469/this-kernel-requires-an-x86-64-cpu-but-only-detected-an-i686-cpu#question) why you may not be able to host a 64-bit vm without further configuration. If your BIOS or motherboard simply won't support 64-bit, set `ostype=Ubuntu;` and `isofile=ubuntu-16.04.2-server-i386.iso`. You may also not set a higher `ncores` if v-tx is not available.
 
 ## Make the virtual machine
 
 ```bash
 VBoxManage createvm --name $bflyvm --register;
 VBoxManage modifyvm $bflyvm --acpi on --boot1 dvd;
-VBoxManage modifyvm $bflyvm --memory 1024 --cpus $ncores;
+VBoxManage modifyvm $bflyvm --memory $megaram --cpus $ncores;
 VBoxManage modifyvm $bflyvm --ostype $ostype;
 VBoxManage modifyvm $bflyvm --cableconnected1 on;
 VBoxManage modifyvm $bflyvm --nic1 nat;
@@ -125,7 +127,7 @@ wget http://mirrors.lug.mtu.edu/ubuntu-releases/16.04.2/$isofile;
 - Set up the hard drive and disk drive
 
 ```bash
-VBoxManage createhd --filename $vdifile --size 10000;
+VBoxManage createhd --filename $vdifile --size $megadisk;
 VBoxManage storagectl $bflyvm --name "IDE Controller" --add ide;
 VBoxManage storageattach $bflyvm --storagectl "IDE Controller" --port 0 --device 0 --type hdd --medium $vdifile;
 VBoxManage storageattach $bflyvm --storagectl "IDE Controller" --port 1 --device 0 --type dvddrive --medium $isofile;
