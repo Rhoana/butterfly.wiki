@@ -118,10 +118,9 @@ VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 0 --device 
 VBoxManage storageattach 'bfly' --storagectl "IDE Controller" --port 1 --device 0 --type dvddrive --medium $isofile
 ```
 
-- Run the installation open the browser
+- Run the installation on a remote desktop server
 ```
 VBoxHeadless --startvm 'bfly' &
-ssh -L 3389:127.0.0.1:3389
 ```
 
 - Eject the iso disk image and shutdown
