@@ -20,7 +20,7 @@
   },
   ...
   {
-    "z-offset": 8,
+    "z-offset": 133,
     "dataset-path": "image",
     "filename": "\/n\/coxfs01\/data\/ECS_iarpa2016\/iarpa2016_08.h5"
   }
@@ -39,9 +39,9 @@
   }
   ...
   {
-    "z-offset": 1,
-    "y-offset": 1,
-    "x-offset": 1,
+    "z-offset": 123,
+    "y-offset": 1908,
+    "x-offset": 1233,
     "filename": "\/n\/coxfs01\/data\/ECS_iarpa2016\/iarpa2016_01_01_01.h5"
   }
 ]
