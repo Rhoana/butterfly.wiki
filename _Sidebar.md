@@ -2,6 +2,8 @@
 - [Home](Home)
     - [API][API]
     - OCP
+    - Data Formats
+        - [HDF5 formats](h5-formats)
 - Developers
     - [Keywords](Keywords)
     - [Testing](Testing)
