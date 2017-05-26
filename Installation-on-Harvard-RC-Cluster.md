@@ -32,5 +32,8 @@ pip install -r requirements.txt -e .
 ```
 
 Now, run butterfly on your favorite port `1337`
+```
+bfly 1337
+```
 
 Open your browser to [localhost:1337](http://localhost:1337)
