@@ -5,6 +5,7 @@
     - Data Formats
         - [HDF5 formats](h5-formats)
 - Developers
+    - [Harvard RC Cluster](Installation-on-Harvard-RC-Cluster)
     - [Keywords](Keywords)
     - [Testing](Testing)
     - [VM](butterfly-VM)
