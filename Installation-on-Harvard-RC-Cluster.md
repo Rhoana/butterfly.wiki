@@ -1,3 +1,9 @@
+## Pipe to rc.fas.harvard.edu
+```
+ssh -L 1337:localhost:1337 username@login.rc.fas.harvard.edu
+ssh -L 1337:localhost:1337 coxgpu01
+```
+
 ## Installation on rc.fas.harvard.edu
 
 Create and activate the virtual environment:
@@ -26,3 +32,5 @@ pip install -r requirements.txt -e .
 ```
 
 Now, run butterfly on your favorite port `1337`
+
+Open your browser to [localhost:1337](http://localhost:1337)
