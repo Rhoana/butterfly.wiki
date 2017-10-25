@@ -5,6 +5,7 @@ Here is an example of a minimal data format:
 In `bfly/CoreLayer/AccessLayer/QueryLayer/ImageLayer/SimpleSource.py`:
 
 ```python
+import os
 import cv2
 import numpy as np
 from Datasource import Datasource
@@ -27,8 +28,9 @@ class SimpleSource(Datasource):
 
         # Get the offset for the tile
         i_z, i_y, i_x = t_query.index_zyx
-        file_path = "{}/col={}_row={}.png".format(i_z, i_y, i_x)
-        return cv2.imread(file_path,0)
+        file_name = "col={}_row={}.png".format(i_y, i_x)
+        file_path = os.path.join(t_query.path, i_z, file_name)
+        return cv2.imread(file_path, 0)
 
     @staticmethod
     def preload_source(t_query):
