@@ -78,10 +78,12 @@ self.SOURCES = {
 ...
 'simple': SimpleSource      # Add this
 }
+...
 ```
 
 In `bfly/CoreLayer/AccessLayer/QueryLayer/UtilityLayer/Keywords.py`:
 ```python
+...
 self.IMAGE = NamelessStruct(
     SOURCE = NamedStruct('source-type',
         LIST = [
@@ -92,4 +94,5 @@ self.IMAGE = NamelessStruct(
     ),
 ...
 )
+...
 ```
