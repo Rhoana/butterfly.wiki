@@ -51,6 +51,9 @@ numpy 3x1 array of full volume shape
         # Should count files on filesystem
         N_FILES = np.uint32([3000, 25, 25])
         tile_0 = SimpleSource.load_tile(t_query)
+        # Return empty if can't load first tile
+        if not tile_0:
+            return {}
         # Get properties from example tile
         FILE_SIZE = tile_0.shape
         DATA_TYPE = str(tile_0.dtype)
