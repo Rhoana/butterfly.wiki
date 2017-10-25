@@ -108,3 +108,5 @@ self.IMAGE = NamelessStruct(
 )
 ...
 ```
+### Anything else
+If you need extra properties from t_query, [check the docs](http://butterfly.readthedocs.io/en/latest/query-layer.html#QueryLayer.TileQuery):
