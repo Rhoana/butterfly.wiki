@@ -46,6 +46,7 @@ numpy 3x1 array of full volume shape
 
         FULL_SIZE = [3000, 25600, 25600]
         FILE_SIZE = [1, 1024, 1024]
+        DATA_TYPE = 'uint8'
         # 'block-size', 'dimensions', and 'data-type'
         k_block = t_query.RUNTIME.IMAGE.BLOCK.NAME
         k_size = t_query.OUTPUT.INFO.SIZE.NAME
@@ -53,6 +54,6 @@ numpy 3x1 array of full volume shape
         return dict(common, **{
             k_block: np.uint32([FILE_SIZE]),
             k_size: np.uint32(FULL_SIZE),
-            k_type: 'uint8',
+            k_type: DATA_TYPE,
         })
 ```
