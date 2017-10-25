@@ -70,6 +70,13 @@ numpy 3x1 array of full volume shape
 
 ### Adding to the package
 
+In `bfly/CoreLayer/AccessLayer/QueryLayer/ImageLayer/__init__.py`:
+```python
+from SimpleSource import SimpleSource
+...
+__all__ += ['SimpleSource']
+```
+
 In `bfly/CoreLayer/AccessLayer/QueryLayer/TileQuery.py`:
 ```python
 from ImageLayer import SimpleSource  # Add this
