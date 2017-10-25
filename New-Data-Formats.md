@@ -3,6 +3,8 @@
 Here is an example of a minimal data format:
 
 ```python
+import cv2
+import numpy as np
 from Datasource import Datasource
 
 class SimpleSource(Datasource):
