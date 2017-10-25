@@ -18,6 +18,7 @@
         - [TileQuery](TileQuery)
     - ImageLayer
         - HDF5
+        - [New Formats](New-Data-Formats)
     - DatabaseLayer
         - Mongo
     - CoreLayer
