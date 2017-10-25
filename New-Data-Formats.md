@@ -43,7 +43,7 @@ class SimpleSource(Datasource):
             * data-type -- \
 numpy datatype of any given tile
             * block-size -- \
-numpy 3x1 array of any given tile shape
+numpy Nx3 array of any given tile shape
             * dimensions -- \
 numpy 3x1 array of full volume shape
         """
