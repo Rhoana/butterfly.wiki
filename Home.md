@@ -1,7 +1,6 @@
 ## For Clients of the Server
 
 - The [API for images and info is outlined here][0]
-- Check this page again after 2017-03-15 for examples
 
 ## For Developers of the Server
 
