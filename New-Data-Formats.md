@@ -72,11 +72,11 @@ numpy 3x1 array of full volume shape
 
 In `bfly/CoreLayer/AccessLayer/QueryLayer/TileQuery.py`:
 ```python
-from ImageLayer import SimpleSource
+from ImageLayer import SimpleSource  # Add this
 ...
 self.SOURCES = {
 ...
-'simple': SimpleSource
+'simple': SimpleSource      # Add this
 }
 ```
 
@@ -86,7 +86,7 @@ self.IMAGE = NamelessStruct(
     SOURCE = NamedStruct('source-type',
         LIST = [
         ...
-        'simple',
+        'simple',           # Add this
         ],
     ...
     ),
