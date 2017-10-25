@@ -67,3 +67,29 @@ numpy 3x1 array of full volume shape
             k_type: DATA_TYPE,
         })
 ```
+
+### Adding to the package
+
+In `bfly/CoreLayer/AccessLayer/QueryLayer/TileQuery.py`:
+```python
+from ImageLayer import SimpleSource
+...
+self.SOURCES = {
+...
+'simple': SimpleSource
+}
+```
+
+In `bfly/CoreLayer/AccessLayer/QueryLayer/UtilityLayer/Keywords.py`:
+```python
+self.IMAGE = NamelessStruct(
+    SOURCE = NamedStruct('source-type',
+        LIST = [
+        ...
+        'simple',
+        ],
+    ...
+    ),
+...
+)
+```
