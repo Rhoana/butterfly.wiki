@@ -22,11 +22,7 @@ class TileSpecs(Datasource):
         """
         # Get the offset for the tile
         i_z, i_y, i_x = t_query.index_zyx
-        file_path = "{z}/col={y}_row={x}.png".format(**{
-            z: i_z,
-            y: i_y,
-            x: i_x
-        })
+        file_path = "{}/col={}_row={}.png".format(i_z, i_y, i_x)
         return cv2.imread(file_path,0)
 
     @staticmethod
