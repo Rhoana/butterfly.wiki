@@ -2,7 +2,7 @@
 
 Here is an example of a minimal data format:
 
-In `bfly/CoreLayer/AccessLayer/QueryLayer/SimpleSource.py`:
+In `bfly/CoreLayer/AccessLayer/QueryLayer/ImageLayer/SimpleSource.py`:
 
 ```python
 import cv2
