@@ -20,6 +20,7 @@ class TileSpecs(Datasource):
         np.ndarray
             An image array
         """
+
         # Get the offset for the tile
         i_z, i_y, i_x = t_query.index_zyx
         file_path = "{}/col={}_row={}.png".format(i_z, i_y, i_x)
@@ -42,6 +43,7 @@ numpy 3x1 array of any given tile shape
             * dimensions -- \
 numpy 3x1 array of full volume shape
         """
+
         FULL_SIZE = [3000, 25600, 25600]
         FILE_SIZE = [1, 1024, 1024]
         # 'block-size', 'dimensions', and 'data-type'
