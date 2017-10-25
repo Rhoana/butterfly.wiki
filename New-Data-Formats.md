@@ -5,7 +5,7 @@ Here is an example of a minimal data format:
 ```python
 from Datasource import Datasource
 
-class TileSpecs(Datasource):
+class SimpleSource(Datasource):
     """ Not implemented
     """
     @staticmethod
@@ -43,15 +43,22 @@ numpy 3x1 array of any given tile shape
             * dimensions -- \
 numpy 3x1 array of full volume shape
         """
-        # Should be loaded from actual data
-        FULL_SIZE = [3000, 25600, 25600]
-        FILE_SIZE = [1, 1024, 1024]
-        DATA_TYPE = 'uint8'
+
+        # Should count files on filesystem
+        N_FILES = np.uint32([3000, 25, 25])
+        tile_0 = SimpleSource.load_tile(t_query)
+        # Get properties from example tile
+        FILE_SIZE = tile_0.shape
+        DATA_TYPE = str(tile_0.dtype)
+        FULL_SIZE = FULL_SIZE * N_FILES
 
         # 'block-size', 'dimensions', and 'data-type'
         k_block = t_query.RUNTIME.IMAGE.BLOCK.NAME
         k_size = t_query.OUTPUT.INFO.SIZE.NAME
         k_type = t_query.OUTPUT.INFO.TYPE.NAME
+        
+        # Combine results with parent method
+        common = Datasource.preload_source(t_query)
         return dict(common, **{
             k_block: np.uint32([FILE_SIZE]),
             k_size: np.uint32(FULL_SIZE),
