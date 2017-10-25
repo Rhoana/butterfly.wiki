@@ -43,10 +43,11 @@ numpy 3x1 array of any given tile shape
             * dimensions -- \
 numpy 3x1 array of full volume shape
         """
-
+        # Should be loaded from actual data
         FULL_SIZE = [3000, 25600, 25600]
         FILE_SIZE = [1, 1024, 1024]
         DATA_TYPE = 'uint8'
+
         # 'block-size', 'dimensions', and 'data-type'
         k_block = t_query.RUNTIME.IMAGE.BLOCK.NAME
         k_size = t_query.OUTPUT.INFO.SIZE.NAME
