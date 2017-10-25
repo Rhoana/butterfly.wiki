@@ -57,9 +57,9 @@ numpy 3x1 array of full volume shape
         if not tile_0:
             return {}
         # Get properties from example tile
-        FILE_SIZE = (1,)+tile_0.shape[:2]
-        DATA_TYPE = str(tile_0.dtype)
+        FILE_SIZE = (1,) + tile_0.shape
         FULL_SIZE = FILE_SIZE * N_FILES
+        DATA_TYPE = str(tile_0.dtype)
 
         # 'block-size', 'dimensions', and 'data-type'
         k_block = t_query.RUNTIME.IMAGE.BLOCK.NAME
