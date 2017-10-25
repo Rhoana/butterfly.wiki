@@ -2,7 +2,7 @@
 
 Here is an example of a minimal data format:
 
-```
+```python
 from Datasource import Datasource
 
 class TileSpecs(Datasource):
