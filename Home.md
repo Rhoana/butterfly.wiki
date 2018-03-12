@@ -14,4 +14,26 @@
     - `DataQuery` ([This takes volume requests](DataQuery). It's ready for many `TileQuery`)
     - `TileQuery` (This takes small requests. It's ready for the `ImageLayer`)
 
+
+## For serving index.json files
+
+Before running `bfly`, save this file as `~/.rh-config.yaml`
+```
+bfly:
+  log-level: WARNING
+  db-type: Nodb
+  experiments:
+  - name: TEST
+    samples:
+    - name: '2018_01_01'
+      datasets:
+	  - name: '1x1y1z'
+        channels:
+        - name: 'em'
+          path: /n/TEST/2018_01_01/em.json
+        - name: 'id'
+          offset: [80, 0, 0]
+          path: /n/TEST/2018_01_01/index.json
+```
+
 [0]: https://github.com/microns-ariadne/ariadne-nda/blob/master/specs/finished.md#readme
