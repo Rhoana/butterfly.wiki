@@ -93,8 +93,8 @@ Default:
         MESH_RUN: 10
         ANISO: 7.5
     Inputs:
-        OUT: "{OUT_ROOT}/tmp/{EXPERIMENT}/{SAMPLE}/{DATASET}/id"
-        OUT_MESH: "{OUT_ROOT}/mesh/{EXPERIMENT}::{SAMPLE}::{DATASET}/id"
+        OUT: "{OUT_ROOT}/tmp/{EXPERIMENT}::{SAMPLE}::{DATASET}/id"
+        OUT_3D: "{OUT_ROOT}/mesh/{EXPERIMENT}::{SAMPLE}::{DATASET}/id"
     Logs: "./LOGS/{EXPERIMENT}/{SAMPLE}/{DATASET}"
     Workdir: "git rev-parse --show-toplevel"
     Exports: [python, args]
