@@ -16,6 +16,10 @@
 
 
 ## For serving index.json files
+Let's assume that:
+- You have an image volume at `/n/TEST/2018_01_01/em.json`
+- You have a segmented volume at `/n/TEST/2018_01_01/id.json`
+  - This volume starts at `z=80` relative to the image volume
 
 Before running `bfly`, save this file as `~/.rh-config.yaml`
 ```
@@ -33,7 +37,7 @@ bfly:
           path: /n/TEST/2018_01_01/em.json
         - name: 'id'
           offset: [80, 0, 0]
-          path: /n/TEST/2018_01_01/index.json
+          path: /n/TEST/2018_01_01/id.json
 ```
 
 [0]: https://github.com/microns-ariadne/ariadne-nda/blob/master/specs/finished.md#readme
