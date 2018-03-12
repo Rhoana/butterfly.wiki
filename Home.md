@@ -31,7 +31,7 @@ bfly:
     samples:
     - name: '2018_01_01'
       datasets:
-	  - name: '1x1y1z'
+          - name: '1x1y1z'
             channels:
             - name: 'em'
               path: /n/TEST/2018_01_01/em.json
@@ -44,7 +44,7 @@ bfly:
 
 Let's assume that the butterfly repository is `/n/USER/BFLY`
 
-Save this file as `mesh.yaml` and run `slyml mesh.yaml`
+Save this file as `mesh.yaml` and run `slyml mesh.yaml` from within the [3DXP directory](https://github.com/rhoana/3DXP).
 ```yaml
 # slyml.py v2.2
 #
@@ -59,13 +59,13 @@ Misc:
       args: "{OUT}/id.h5 {OUT_3D} {MESH_FMT} -f %d:{MESH_RES} -b {N_BOX} -l {LIST}"
       Runs: "{N_BOX}**3"
     - &boss_h5-id
-	  Slurm: ./SLURM/one.sbatch
+      Slurm: ./SLURM/one.sbatch
       python: ./PYTHON/conversion/tif2hd.py
       args: "{OUT}/tif/id {OUT}/id.h5"
       Inputs:
           CROP: "-s {ID_Z}:{ID_YX}:{ID_YX}"
       Needs:
-	      args: "{BOSS_ID} -o {OUT}/tif/id {CROP} {ID_OFF} -f tif"
+          args: "{BOSS_ID} -o {OUT}/tif/id {CROP} {ID_OFF} -f tif"
           python: ./PYTHON/conversion/boss2stack.py
           Slurm: ./SLURM/many.sbatch
           Runs: 40
