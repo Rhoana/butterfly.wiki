@@ -32,12 +32,12 @@ bfly:
     - name: '2018_01_01'
       datasets:
 	  - name: '1x1y1z'
-        channels:
-        - name: 'em'
-          path: /n/TEST/2018_01_01/em.json
-        - name: 'id'
-          offset: [80, 0, 0]
-          path: /n/TEST/2018_01_01/id.json
+            channels:
+            - name: 'em'
+              path: /n/TEST/2018_01_01/em.json
+            - name: 'id'
+              offset: [80, 0, 0]
+              path: /n/TEST/2018_01_01/id.json
 ```
 
 [0]: https://github.com/microns-ariadne/ariadne-nda/blob/master/specs/finished.md#readme
