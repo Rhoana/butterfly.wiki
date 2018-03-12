@@ -73,13 +73,11 @@ Main:
     <<: *h5_mesh-0
     Constants:
         ID_Z: 3
-        EM_Z: 3
         ID_YX: 5
-        EM_YX: 5
         N_BOX: 2
-        MESH_RES: 0
-        ID_OFF: "-d 0:1024:1024"
+        ID_OFF: "-d 0:0:0"
         LIST: "1-10000"
+        MESH_RES: 0
     Needs: *boss_h5-id
     For: *mesh_json-0
 Default:
